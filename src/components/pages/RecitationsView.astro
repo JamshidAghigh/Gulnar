@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import AudioPlayer from '../AudioPlayer.astro';
+import { ui, type Locale } from '../../i18n/ui';
+import { articleUrl, formatDate, listRecitations, slugOf } from '../../lib/articles';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const recitations = await listRecitations(lang);
+---
+
+<Base lang={lang} current="recitations">
+  <LangSwitcher slot="langs" lang={lang} />
+
+  <section class="intro">
+    <h1>{t.navRecitations}</h1>
+    <p>{t.tagline}</p>
+  </section>
+
+  {
+    recitations.length === 0 ? (
+      <p class="empty">{t.emptyRecitations}</p>
+    ) : (
+      <ul class="cards">
+        {recitations.map((item) => (
+          <li class="card">
+            <h2>
+              <a href={articleUrl(lang, slugOf(item))}>{item.data.title}</a>
+            </h2>
+            <p class="meta">
+              {item.data.author} · {formatDate(item.data.date, lang)}
+            </p>
+            <AudioPlayer src={item.data.audio!} label={item.data.audioLabel ?? t.listen} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

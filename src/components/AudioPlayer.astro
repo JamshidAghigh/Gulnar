@@ -1,0 +1,13 @@
+---
+interface Props {
+  src: string;
+  label: string;
+}
+
+const { src, label } = Astro.props;
+---
+
+<figure class="audio">
+  <figcaption>{label}</figcaption>
+  <audio controls preload="none" src={src}></audio>
+</figure>

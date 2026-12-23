@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { ui, type Locale } from '../i18n/ui';
+import { homeUrl, recitationsUrl } from '../lib/articles';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  current?: 'articles' | 'recitations';
+}
+
+const { lang, title, description, current } = Astro.props;
+const t = ui[lang];
+const dir = lang === 'fa' ? 'rtl' : 'ltr';
+const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.tagline}`;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={homeUrl(lang)}>
+        <span class="brand-name">{t.siteName}</span>
+        <span class="brand-tag">{t.tagline}</span>
+      </a>
+      <nav class="main-nav">
+        <a href={homeUrl(lang)} aria-current={current === 'articles' ? 'page' : undefined}>
+          {t.navArticles}
+        </a>
+        <a href={recitationsUrl(lang)} aria-current={current === 'recitations' ? 'page' : undefined}>
+          {t.navRecitations}
+        </a>
+      </nav>
+      <slot name="langs" />
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>{t.footer}</p>
+    </footer>
+  </body>
+</html>

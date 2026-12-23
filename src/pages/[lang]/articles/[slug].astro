@@ -1,0 +1,24 @@
+---
+import ArticleView from '../../../components/pages/ArticleView.astro';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../../i18n/ui';
+import { listArticles, slugOf } from '../../../lib/articles';
+
+export async function getStaticPaths() {
+  const locales = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
+  const paths = [];
+
+  for (const lang of locales) {
+    const articles = await listArticles(lang);
+    for (const article of articles) {
+      paths.push({ params: { lang, slug: slugOf(article) }, props: { article } });
+    }
+  }
+
+  return paths;
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { article } = Astro.props;
+---
+
+<ArticleView lang={lang} article={article} />

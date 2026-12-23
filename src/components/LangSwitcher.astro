@@ -1,0 +1,26 @@
+---
+import { LOCALES, ui, type Locale } from '../i18n/ui';
+import { articleUrl, homeUrl } from '../lib/articles';
+
+interface Props {
+  lang: Locale;
+  /** When on an article page: the slug of that article in each language. */
+  slugs?: Partial<Record<Locale, string>>;
+}
+
+const { lang, slugs = {} } = Astro.props;
+---
+
+<nav class="langs" aria-label="Languages">
+  {
+    LOCALES.map((l) => {
+      const slug = slugs[l];
+      const href = slug ? articleUrl(l, slug) : homeUrl(l);
+      return (
+        <a href={href} hreflang={l} lang={l} class:list={[{ active: l === lang }]}>
+          {ui[l].langName}
+        </a>
+      );
+    })
+  }
+</nav>

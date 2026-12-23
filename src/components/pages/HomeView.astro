@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import { ui, type Locale } from '../../i18n/ui';
+import { articleUrl, formatDate, listArticles, slugOf } from '../../lib/articles';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const articles = await listArticles(lang);
+---
+
+<Base lang={lang} current="articles">
+  <LangSwitcher slot="langs" lang={lang} />
+
+  <section class="intro">
+    <h1>{t.siteName}</h1>
+    <p>{t.tagline}</p>
+  </section>
+
+  {
+    articles.length === 0 ? (
+      <p class="empty">{t.emptyArticles}</p>
+    ) : (
+      <ul class="cards">
+        {articles.map((article) => (
+          <li class="card">
+            <h2>
+              <a href={articleUrl(lang, slugOf(article))}>{article.data.title}</a>
+            </h2>
+            <p class="meta">
+              {article.data.author} · {formatDate(article.data.date, lang)}
+            </p>
+            <p class="summary">{article.data.summary}</p>
+            <a class="more" href={articleUrl(lang, slugOf(article))}>
+              {t.readMore} →
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

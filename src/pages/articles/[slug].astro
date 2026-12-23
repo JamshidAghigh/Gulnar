@@ -1,0 +1,17 @@
+---
+import ArticleView from '../../components/pages/ArticleView.astro';
+import { DEFAULT_LOCALE } from '../../i18n/ui';
+import { listArticles, slugOf } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await listArticles(DEFAULT_LOCALE);
+  return articles.map((article) => ({
+    params: { slug: slugOf(article) },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<ArticleView lang={DEFAULT_LOCALE} article={article} />

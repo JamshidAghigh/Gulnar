@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import AudioPlayer from '../AudioPlayer.astro';
+import { LOCALES, ui, type Locale } from '../../i18n/ui';
+import {
+  articleUrl,
+  formatDate,
+  homeUrl,
+  slugOf,
+  translationsOf,
+  type Article,
+} from '../../lib/articles';
+
+interface Props {
+  lang: Locale;
+  article: Article;
+}
+
+const { lang, article } = Astro.props;
+const t = ui[lang];
+const { Content } = await render(article);
+
+const translations = await translationsOf(article.data.translationKey);
+const slugs: Partial<Record<Locale, string>> = {};
+for (const l of LOCALES) {
+  const version = translations[l];
+  if (version) slugs[l] = slugOf(version);
+}
+const otherLangs = LOCALES.filter((l) => l !== lang && slugs[l]);
+---
+
+<Base lang={lang} title={article.data.title} description={article.data.summary}>
+  <LangSwitcher slot="langs" lang={lang} slugs={slugs} />
+
+  <article>
+    <header class="article-header">
+      <h1>{article.data.title}</h1>
+      <p class="meta">
+        {article.data.author} · {t.publishedOn} {formatDate(article.data.date, lang)}
+      </p>
+    </header>
+
+    <section class="summary-box">
+      <h2>{t.summaryLabel}</h2>
+      <p>{article.data.summary}</p>
+    </section>
+
+    {article.data.audio && (
+      <AudioPlayer src={article.data.audio} label={article.data.audioLabel ?? t.listen} />
+    )}
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    <div class="actions">
+      {article.data.pdf && (
+        <a class="button" href={article.data.pdf} download>
+          {t.download}
+        </a>
+      )}
+      <a class="button" href={homeUrl(lang)}>
+        {t.backToList}
+      </a>
+    </div>
+
+    {
+      otherLangs.length > 0 && (
+        <p class="other-langs">
+          {t.availableIn}:{' '}
+          {otherLangs.map((l) => (
+            <a href={articleUrl(l, slugs[l]!)} hreflang={l} lang={l}>
+              {ui[l].langName}
+            </a>
+          ))}
+        </p>
+      )
+    }
+  </article>
+</Base>
