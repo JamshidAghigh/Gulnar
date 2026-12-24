@@ -8,8 +8,11 @@ type Strings = {
   description: string;
   navArticles: string;
   navRecitations: string;
+  navDialogues: string;
+  navBooks: string;
   readMore: string;
   download: string;
+  viewOnline: string;
   listen: string;
   summaryLabel: string;
   publishedOn: string;
@@ -17,7 +20,10 @@ type Strings = {
   backToList: string;
   emptyArticles: string;
   emptyRecitations: string;
+  allYears: string;
   langName: string;
+  personName: string;
+  personRole: string;
   footer: string;
   notFound: string;
   notFoundBody: string;
@@ -28,12 +34,14 @@ export const ui: Record<Locale, Strings> = {
   az: {
     siteName: 'Gülnar',
     tagline: 'Klassik Şərq ədəbiyyatı',
-    description:
-      'Klassik Şərq ədəbiyyatına dair məqalələr, kitablar və dəklamasiyalar. Azərbaycanca, farsça, rusca, ingiliscə və türkcə.',
+    description: 'Klassik Şərq ədəbiyyatına dair məqalələr, kitablar və dəklamasiyalar.',
     navArticles: 'Məqalələr',
     navRecitations: 'Dəklamasiyalar',
+    navDialogues: 'Dialoqlar',
+    navBooks: 'Kitablar',
     readMore: 'Məqaləni oxu',
-    download: 'PDF yüklə',
+    download: 'Yüklə',
+    viewOnline: 'Onlayn oxu',
     listen: 'Dinlə',
     summaryLabel: 'Xülasə',
     publishedOn: 'Dərc olunub',
@@ -41,7 +49,10 @@ export const ui: Record<Locale, Strings> = {
     backToList: 'Bütün məqalələr',
     emptyArticles: 'Hələ məqalə yoxdur.',
     emptyRecitations: 'Hələ dəklamasiya yoxdur.',
+    allYears: 'Hamısı',
     langName: 'Azərbaycanca',
+    personName: 'Gulnar Aqiq Jafarzade',
+    personRole: 'Nizami adına Milli Azərbaycan Ədəbiyyatı Muzeyi',
     footer: '© Gülnar — klassik Şərq ədəbiyyatı',
     notFound: 'Səhifə tapılmadı',
     notFoundBody: 'Axtardığınız səhifə mövcud deyil və ya köçürülüb.',
@@ -50,12 +61,14 @@ export const ui: Record<Locale, Strings> = {
   fa: {
     siteName: 'گلنار',
     tagline: 'ادبیات کلاسیک شرق',
-    description:
-      'مقاله‌ها، کتاب‌ها و دکلمه‌هایی درباره‌ی ادبیات کلاسیک شرق. به آذری، فارسی، روسی، انگلیسی و ترکی استانبولی.',
+    description: 'مقاله‌ها، کتاب‌ها و دکلمه‌هایی درباره‌ی ادبیات کلاسیک شرق.',
     navArticles: 'مقاله‌ها',
     navRecitations: 'دکلمه‌ها',
+    navDialogues: 'دیالوگ‌ها',
+    navBooks: 'کتاب‌ها',
     readMore: 'خواندن مقاله',
-    download: 'دانلود PDF',
+    download: 'دانلود',
+    viewOnline: 'مشاهده‌ی آنلاین',
     listen: 'شنیدن',
     summaryLabel: 'خلاصه',
     publishedOn: 'انتشار',
@@ -63,7 +76,10 @@ export const ui: Record<Locale, Strings> = {
     backToList: 'همه‌ی مقاله‌ها',
     emptyArticles: 'هنوز مقاله‌ای منتشر نشده است.',
     emptyRecitations: 'هنوز دکلمه‌ای منتشر نشده است.',
+    allYears: 'همه',
     langName: 'فارسی',
+    personName: 'گلنار عقیق جعفرزاده',
+    personRole: 'موزه‌ی ملی ادبیات آذربایجان به نام نظامی',
     footer: '© گلنار — ادبیات کلاسیک شرق',
     notFound: 'صفحه پیدا نشد',
     notFoundBody: 'صفحه‌ای که می‌خواهید وجود ندارد یا جابه‌جا شده است.',
@@ -72,12 +88,14 @@ export const ui: Record<Locale, Strings> = {
   ru: {
     siteName: 'Гюльнар',
     tagline: 'Классическая литература Востока',
-    description:
-      'Статьи, книги и декламации о классической литературе Востока. На азербайджанском, персидском, русском, английском и турецком.',
+    description: 'Статьи, книги и декламации о классической литературе Востока.',
     navArticles: 'Статьи',
     navRecitations: 'Декламации',
+    navDialogues: 'Диалоги',
+    navBooks: 'Книги',
     readMore: 'Читать статью',
-    download: 'Скачать PDF',
+    download: 'Скачать',
+    viewOnline: 'Читать онлайн',
     listen: 'Слушать',
     summaryLabel: 'Краткое содержание',
     publishedOn: 'Опубликовано',
@@ -85,7 +103,10 @@ export const ui: Record<Locale, Strings> = {
     backToList: 'Все статьи',
     emptyArticles: 'Статей пока нет.',
     emptyRecitations: 'Декламаций пока нет.',
+    allYears: 'Все',
     langName: 'Русский',
+    personName: 'Гюльнар Агиг Джафарзаде',
+    personRole: 'Национальный музей азербайджанской литературы имени Низами',
     footer: '© Гюльнар — классическая литература Востока',
     notFound: 'Страница не найдена',
     notFoundBody: 'Запрошенная страница не существует или была перемещена.',
@@ -94,12 +115,14 @@ export const ui: Record<Locale, Strings> = {
   en: {
     siteName: 'Gulnar',
     tagline: 'Classical literature of the East',
-    description:
-      'Articles, books and recitations on classical Eastern literature. In Azerbaijani, Persian, Russian, English and Turkish.',
+    description: 'Articles, books and recitations on classical Eastern literature.',
     navArticles: 'Articles',
     navRecitations: 'Recitations',
+    navDialogues: 'Dialogues',
+    navBooks: 'Books',
     readMore: 'Read the article',
-    download: 'Download PDF',
+    download: 'Download',
+    viewOnline: 'Read online',
     listen: 'Listen',
     summaryLabel: 'Summary',
     publishedOn: 'Published',
@@ -107,7 +130,10 @@ export const ui: Record<Locale, Strings> = {
     backToList: 'All articles',
     emptyArticles: 'No articles yet.',
     emptyRecitations: 'No recitations yet.',
+    allYears: 'All',
     langName: 'English',
+    personName: 'Gulnar Aqiq Jafarzade',
+    personRole: 'Nizami Museum of Azerbaijani Literature',
     footer: '© Gulnar — classical literature of the East',
     notFound: 'Page not found',
     notFoundBody: 'The page you are looking for does not exist or has moved.',
@@ -116,12 +142,14 @@ export const ui: Record<Locale, Strings> = {
   tr: {
     siteName: 'Gülnar',
     tagline: 'Klasik Doğu edebiyatı',
-    description:
-      'Klasik Doğu edebiyatı üzerine makaleler, kitaplar ve deklamasyonlar. Azerice, Farsça, Rusça, İngilizce ve Türkçe.',
+    description: 'Klasik Doğu edebiyatı üzerine makaleler, kitaplar ve deklamasyonlar.',
     navArticles: 'Makaleler',
     navRecitations: 'Deklamasyonlar',
+    navDialogues: 'Diyaloglar',
+    navBooks: 'Kitaplar',
     readMore: 'Makaleyi oku',
-    download: 'PDF indir',
+    download: 'İndir',
+    viewOnline: 'Çevrimiçi oku',
     listen: 'Dinle',
     summaryLabel: 'Özet',
     publishedOn: 'Yayın tarihi',
@@ -129,7 +157,10 @@ export const ui: Record<Locale, Strings> = {
     backToList: 'Tüm makaleler',
     emptyArticles: 'Henüz makale yok.',
     emptyRecitations: 'Henüz deklamasyon yok.',
+    allYears: 'Tümü',
     langName: 'Türkçe',
+    personName: 'Gülnar Akik Caferzade',
+    personRole: 'Nizami Azerbaycan Edebiyatı Müzesi',
     footer: '© Gülnar — klasik Doğu edebiyatı',
     notFound: 'Sayfa bulunamadı',
     notFoundBody: 'Aradığınız sayfa mevcut değil veya taşınmış.',
