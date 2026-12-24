@@ -7,7 +7,7 @@ interface Props {
   lang: Locale;
   title?: string;
   description?: string;
-  current?: 'articles' | 'recitations';
+  current?: 'articles' | 'recitations' | 'dialogues' | 'books';
 }
 
 const { lang, title, description, current } = Astro.props;
@@ -23,7 +23,6 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? t.description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,25 +31,42 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
     />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href={homeUrl(lang)}>
-        <span class="brand-name">{t.siteName}</span>
-        <span class="brand-tag">{t.tagline}</span>
-      </a>
-      <nav class="main-nav">
-        <a href={homeUrl(lang)} aria-current={current === 'articles' ? 'page' : undefined}>
-          {t.navArticles}
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href={homeUrl(lang)}>
+          <span class="brand-name">{t.siteName}</span>
+          <span class="brand-tag">{t.tagline}</span>
         </a>
-        <a href={recitationsUrl(lang)} aria-current={current === 'recitations' ? 'page' : undefined}>
-          {t.navRecitations}
-        </a>
-      </nav>
-      <slot name="langs" />
+        <nav class="tabs">
+          <a href={homeUrl(lang)} class:list={[{ active: current === 'articles' }]}>
+            {t.navArticles}
+          </a>
+          <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>
+            {t.navRecitations}
+          </a>
+        </nav>
+        <slot name="langs" />
+      </div>
     </header>
 
-    <main>
-      <slot />
-    </main>
+    <div class="shell">
+      <aside class="sidebar">
+        <figure class="side-photo">
+          <img src="/images/museum.jpg" alt={t.personRole} onerror="this.parentElement.style.display='none'" />
+        </figure>
+        <figure class="side-photo">
+          <img src="/images/gulnar.jpg" alt={t.personName} onerror="this.parentElement.style.display='none'" />
+        </figure>
+        <div class="side-text">
+          <p class="side-name">{t.personName}</p>
+          <p class="side-role">{t.personRole}</p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <slot />
+      </main>
+    </div>
 
     <footer class="site-footer">
       <p>{t.footer}</p>
