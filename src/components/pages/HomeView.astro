@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
-import { articleUrl, formatDate, listArticles, slugOf } from '../../lib/articles';
+import { articleUrl, listArticles, slugOf } from '../../lib/articles';
 
 interface Props {
   lang: Locale;
@@ -11,36 +11,64 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const articles = await listArticles(lang);
+
+const years = [...new Set(articles.map((a) => a.data.date.getFullYear()))].sort((a, b) => b - a);
+const groups = years.map((year) => ({
+  year,
+  items: articles.filter((a) => a.data.date.getFullYear() === year),
+}));
 ---
 
 <Base lang={lang} current="articles">
   <LangSwitcher slot="langs" lang={lang} />
 
-  <section class="intro">
-    <h1>{t.siteName}</h1>
-    <p>{t.tagline}</p>
-  </section>
-
   {
     articles.length === 0 ? (
       <p class="empty">{t.emptyArticles}</p>
     ) : (
-      <ul class="cards">
-        {articles.map((article) => (
-          <li class="card">
-            <h2>
-              <a href={articleUrl(lang, slugOf(article))}>{article.data.title}</a>
-            </h2>
-            <p class="meta">
-              {article.data.author} · {formatDate(article.data.date, lang)}
-            </p>
-            <p class="summary">{article.data.summary}</p>
-            <a class="more" href={articleUrl(lang, slugOf(article))}>
-              {t.readMore} →
-            </a>
-          </li>
+      <>
+        <nav class="years">
+          {years.map((y) => (
+            <a href={`#y-${y}`}>{y}</a>
+          ))}
+        </nav>
+
+        {groups.map((group) => (
+          <section id={`y-${group.year}`}>
+            <h2 class="year-head">{group.year}</h2>
+            <ul class="entries">
+              {group.items.map((a) => (
+                <li class="entry">
+                  {a.data.thumbnail ? (
+                    <img class="thumb" src={a.data.thumbnail} alt="" loading="lazy" />
+                  ) : (
+                    <div class="thumb thumb-empty" aria-hidden="true" />
+                  )}
+                  <div class="entry-body">
+                    <h3>
+                      <a href={articleUrl(lang, slugOf(a))}>{a.data.title}</a>
+                    </h3>
+                    <p class="entry-meta">
+                      {[a.data.journal, String(group.year)].filter(Boolean).join(' · ')}
+                    </p>
+                    <p class="entry-summary">{a.data.summary}</p>
+                    <div class="entry-actions">
+                      <a class="act" href={articleUrl(lang, slugOf(a))}>
+                        {t.viewOnline}
+                      </a>
+                      {a.data.pdf && (
+                        <a class="act" href={a.data.pdf} download>
+                          {t.download}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </>
     )
   }
 </Base>
