@@ -172,3 +172,6 @@ body::after{
 
 .side-name{font-size:1.3rem;font-weight:700;line-height:1.4}
 .side-role{font-size:.9rem;line-height:1.65}
+
+.side-caption{background:none!important;border:0!important;padding:0!important}
+
