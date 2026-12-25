@@ -152,7 +152,8 @@ body::after{
 @media(max-width:80rem){
   body::before,body::after{display:none}
 }
-.side-photo{display:flex;flex-direction:column}
+.side-photo{display:block}
+
 .side-caption{
   display:block;
   font-family:var(--serif);
