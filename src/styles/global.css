@@ -140,6 +140,8 @@ a{color:var(--accent)}
   .article-body{background:#fff;border:1px solid var(--line);border-radius:2px;padding:1.75rem}
 @media(max-width:52rem){body{background-image:none}}
 
+}
+  
 .shell{position:relative;z-index:1}
 body::before{
   content:'';position:fixed;top:6rem;right:0;
