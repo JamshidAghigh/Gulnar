@@ -152,5 +152,19 @@ body::after{
 @media(max-width:80rem){
   body::before,body::after{display:none}
 }
-
-.side-caption{font-family:var(--serif);font-size:.78rem;letter-spacing:.06em;color:var(--accent);text-align:center;padding:.5rem .6rem;border-bottom:1px solid var(--line);background:var(--paper2);line-height:1.5}
+.side-photo{display:flex;flex-direction:column}
+.side-caption{
+  display:block;
+  font-family:var(--serif);
+  font-size:1.05rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--accent);
+  text-align:center;
+  line-height:1.45;
+  padding:.7rem .7rem .8rem;
+  background:var(--paper2);
+  border-bottom:1px solid var(--line);
+}
+.side-name{font-size:1.3rem;font-weight:700;line-height:1.4}
+.side-role{font-size:.9rem;line-height:1.65}
