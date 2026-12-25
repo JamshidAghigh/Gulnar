@@ -27,12 +27,14 @@ a{color:var(--accent)}
 
 .topbar{
   color:#eaf0ff;
-  background-color:var(--accent);
-  background-image:
-    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),
-    linear-gradient(180deg,#1e449f,#142f78);
+  background-color:#16337f;
+  background-image:url('/band.png');
+  background-size:auto 80%;
+  background-repeat:repeat-x;
+  background-position:center;
   border-bottom:3px solid #0d2159;
 }
+
 .topbar-inner{max-width:var(--max);margin:0 auto;padding:1.2rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .brand-name{font-family:var(--serif);font-size:1.75rem;font-weight:600;letter-spacing:.1em;line-height:1.2}
@@ -114,12 +116,15 @@ a{color:var(--accent)}
 
 .site-footer{
   color:#c3d0ee;font-size:.8rem;
-  background-color:var(--accent);
-  background-image:
-    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),
-    linear-gradient(180deg,#142f78,#1e449f);
+  background-color:#16337f;
+  background-image:url('/band.png');
+  background-size:auto 80%;
+  background-repeat:repeat-x;
+  background-position:center;
   border-top:3px solid #0d2159;
 }
+
+
 .site-footer p{max-width:var(--max);margin:0 auto;padding:1.5rem;text-align:center;letter-spacing:.04em}
 
 @media(max-width:52rem){
