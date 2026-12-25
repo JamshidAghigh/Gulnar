@@ -22,6 +22,7 @@ type Strings = {
   emptyRecitations: string;
   allYears: string;
   langName: string;
+  museumName: string;
   personName: string;
   personRole: string;
   footer: string;
@@ -51,8 +52,9 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'Hələ dəklamasiya yoxdur.',
     allYears: 'Hamısı',
     langName: 'Azərbaycanca',
+    museumName: 'Nizami adına Milli Azərbaycan Ədəbiyyatı Muzeyi',
     personName: 'Gulnar Aqiq Jafarzade',
-    personRole: 'Nizami adına Milli Azərbaycan Ədəbiyyatı Muzeyi',
+    personRole: 'Rəqəmsallaşdırma və əlyazmaların tədqiqi və nəşr resursları şöbəsinin müdiri',
     footer: '© Gülnar — klassik Şərq ədəbiyyatı',
     notFound: 'Səhifə tapılmadı',
     notFoundBody: 'Axtardığınız səhifə mövcud deyil və ya köçürülüb.',
@@ -78,8 +80,9 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'هنوز دکلمه‌ای منتشر نشده است.',
     allYears: 'همه',
     langName: 'فارسی',
+    museumName: 'موزه‌ی ملی ادبیات آذربایجان به نام نظامی',
     personName: 'گلنار عقیق جعفرزاده',
-    personRole: 'موزه‌ی ملی ادبیات آذربایجان به نام نظامی',
+    personRole: 'مدیر بخش دیجیتال‌سازی و پژوهش و انتشار منابع نسخه‌های خطی',
     footer: '© گلنار — ادبیات کلاسیک شرق',
     notFound: 'صفحه پیدا نشد',
     notFoundBody: 'صفحه‌ای که می‌خواهید وجود ندارد یا جابه‌جا شده است.',
@@ -105,8 +108,9 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'Декламаций пока нет.',
     allYears: 'Все',
     langName: 'Русский',
+    museumName: 'Национальный музей азербайджанской литературы имени Низами',
     personName: 'Гюльнар Агиг Джафарзаде',
-    personRole: 'Национальный музей азербайджанской литературы имени Низами',
+    personRole: 'Заведующая отделом цифровизации, исследования и публикации рукописных ресурсов',
     footer: '© Гюльнар — классическая литература Востока',
     notFound: 'Страница не найдена',
     notFoundBody: 'Запрошенная страница не существует или была перемещена.',
@@ -132,8 +136,9 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'No recitations yet.',
     allYears: 'All',
     langName: 'English',
+    museumName: 'Nizami Museum of Azerbaijani Literature',
     personName: 'Gulnar Aqiq Jafarzade',
-    personRole: 'Nizami Museum of Azerbaijani Literature',
+    personRole: 'Head of the Department of Digitalization and Research and Publication of Manuscript Resources',
     footer: '© Gulnar — classical literature of the East',
     notFound: 'Page not found',
     notFoundBody: 'The page you are looking for does not exist or has moved.',
@@ -159,8 +164,9 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'Henüz deklamasyon yok.',
     allYears: 'Tümü',
     langName: 'Türkçe',
+    museumName: 'Nizami Azerbaycan Edebiyatı Müzesi',
     personName: 'Gülnar Akik Caferzade',
-    personRole: 'Nizami Azerbaycan Edebiyatı Müzesi',
+    personRole: 'Dijitalleştirme ve El Yazmalarının Araştırılması ve Yayın Kaynakları Şubesi Müdürü',
     footer: '© Gülnar — klasik Doğu edebiyatı',
     notFound: 'Sayfa bulunamadı',
     notFoundBody: 'Aradığınız sayfa mevcut değil veya taşınmış.',
