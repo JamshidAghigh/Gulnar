@@ -23,6 +23,7 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? t.description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,12 +39,8 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
           <span class="brand-tag">{t.tagline}</span>
         </a>
         <nav class="tabs">
-          <a href={homeUrl(lang)} class:list={[{ active: current === 'articles' }]}>
-            {t.navArticles}
-          </a>
-          <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>
-            {t.navRecitations}
-          </a>
+          <a href={homeUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
+          <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
         </nav>
         <slot name="langs" />
       </div>
@@ -52,15 +49,14 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
     <div class="shell">
       <aside class="sidebar">
         <figure class="side-photo">
-          <img src="/museum.jpg" alt={t.personRole} onerror="this.parentElement.style.display='none'" />
+          <figcaption class="side-caption">{t.museumName}</figcaption>
+          <img src="/museum.jpg" alt={t.museumName} onerror="this.style.display='none'" />
         </figure>
         <figure class="side-photo">
-          <img src="/Gulnar.jpg" alt={t.personName} onerror="this.parentElement.style.display='none'" />
+          <img src="/gulnar.jpg" alt={t.personName} onerror="this.style.display='none'" />
         </figure>
-        <div class="side-text">
-          <p class="side-name">{t.personName}</p>
-          <p class="side-role">{t.personRole}</p>
-        </div>
+        <p class="side-name">{t.personName}</p>
+        <p class="side-role">{t.personRole}</p>
       </aside>
 
       <main class="content">
