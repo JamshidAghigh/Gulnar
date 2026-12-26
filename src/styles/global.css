@@ -179,7 +179,6 @@ body::after{
 
 .side-caption{background:none!important;border:0!important;padding:0!important}
 
-
 .archive{
   border:1px solid var(--line);
   border-top:0;
@@ -196,27 +195,26 @@ body::after{
 }
 .year-tab{
   position:relative;
-  margin-inline-start:-12px;
+  margin-inline-start:-16px;
+  clip-path:polygon(18px 0,100% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#f6f9ff,#dbe5f6);
+  border:0;border-radius:0;
+  padding:.45rem 1.3rem .5rem;
   font-family:var(--serif);font-size:.95rem;letter-spacing:.05em;
   color:var(--muted);
-  background:linear-gradient(180deg,#f4f8fe,#dbe5f6);
-  border:1px solid var(--line);border-bottom:0;
-  border-radius:11px 11px 0 0;
-  padding:.4rem 1.1rem .45rem;
   line-height:1.6;cursor:pointer;
-  box-shadow:0 -1px 2px rgba(20,34,74,.06);
+  filter:drop-shadow(0 -1px 2px rgba(20,34,74,.10));
   transition:background .15s,color .15s;
 }
-.year-tab:first-child{margin-inline-start:0}
+.year-tab:first-child{
+  margin-inline-start:0;
+  clip-path:none;
+  border-radius:9px 0 0 0;
+}
 .year-tab:hover{background:linear-gradient(180deg,#fbfdff,#e6eefb);color:var(--accent)}
 .year-tab.active{
-  z-index:3;
   background:linear-gradient(180deg,#2a56c6,#1b3f9c);
-  color:#fff;border-color:#16337f;font-weight:600;
-  padding:.75rem 1.25rem .6rem;
-  margin-bottom:-4px;
-  border-bottom:4px solid var(--accent);
-  box-shadow:0 -2px 6px rgba(20,34,74,.18);
+  color:#fff;font-weight:600;
 }
+.year-tab > span{display:inline-block}
 .year-group[hidden]{display:none}
-
