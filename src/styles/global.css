@@ -228,3 +228,16 @@ body::after{
 }
 .pub-venue{margin:0 0 .55rem;font-size:.85rem;color:var(--muted);line-height:1.75}
 .pub-foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:0;font-size:.82rem;color:var(--muted)}
+
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.topbar{flex:0 0 auto}
+.shell{flex:1 1 auto;min-height:0;overflow-y:auto;width:100%}
+.site-footer{flex:0 0 auto}
+@media(max-width:52rem){
+  .site-footer p{padding:.8rem 1rem;font-size:.72rem}
+}
+
+.year-tab{text-align:center}
+.year-tab > span{display:inline-block;min-width:2.4rem;text-align:center}
+
