@@ -17,6 +17,7 @@ const groups = years.map((year) => ({
   year,
   items: articles.filter((a) => a.data.date.getFullYear() === year),
 }));
+const defaultYear = years[0] ?? null;
 ---
 
 <Base lang={lang} current="articles">
@@ -26,49 +27,85 @@ const groups = years.map((year) => ({
     articles.length === 0 ? (
       <p class="empty">{t.emptyArticles}</p>
     ) : (
-      <>
-        <nav class="years">
-          {years.map((y) => (
-            <a href={`#y-${y}`}>{y}</a>
+      <section class="archive">
+        <nav class="year-tabs" aria-label="Years">
+          <button type="button" class="year-tab" data-year="all">
+            {t.allYears}
+          </button>
+          {years.map((year) => (
+            <button
+              type="button"
+              class:list={['year-tab', { active: year === defaultYear }]}
+              data-year={String(year)}
+            >
+              {year}
+            </button>
           ))}
         </nav>
 
-        {groups.map((group) => (
-          <section id={`y-${group.year}`}>
-            <h2 class="year-head">{group.year}</h2>
-            <ul class="entries">
-              {group.items.map((a) => (
-                <li class="entry">
-                  {a.data.thumbnail ? (
-                    <img class="thumb" src={a.data.thumbnail} alt="" loading="lazy" />
-                  ) : (
-                    <div class="thumb thumb-empty" aria-hidden="true" />
-                  )}
-                  <div class="entry-body">
-                    <h3>
-                      <a href={articleUrl(lang, slugOf(a))}>{a.data.title}</a>
-                    </h3>
-                    <p class="entry-meta">
-                      {[a.data.journal, String(group.year)].filter(Boolean).join(' · ')}
-                    </p>
-                    <p class="entry-summary">{a.data.summary}</p>
-                    <div class="entry-actions">
-                      <a class="act" href={articleUrl(lang, slugOf(a))}>
-                        {t.viewOnline}
-                      </a>
-                      {a.data.pdf && (
-                        <a class="act" href={a.data.pdf} download>
-                          {t.download}
+        <div class="year-panels">
+          {groups.map((group) => (
+            <div class="year-group" data-year={String(group.year)}>
+              <ul class="entries">
+                {group.items.map((a) => (
+                  <li class="entry">
+                    {a.data.thumbnail ? (
+                      <img class="thumb" src={a.data.thumbnail} alt="" loading="lazy" />
+                    ) : (
+                      <div class="thumb thumb-empty" aria-hidden="true" />
+                    )}
+                    <div class="entry-body">
+                      <h3>
+                        <a href={articleUrl(lang, slugOf(a))}>{a.data.title}</a>
+                      </h3>
+                      <p class="entry-meta">
+                        {[a.data.journal, String(group.year)].filter(Boolean).join(' · ')}
+                      </p>
+                      <p class="entry-summary">{a.data.summary}</p>
+                      <div class="entry-actions">
+                        <a class="act" href={articleUrl(lang, slugOf(a))}>
+                          {t.viewOnline}
                         </a>
-                      )}
+                        {a.data.pdf && (
+                          <a class="act" href={a.data.pdf} download>
+                            {t.download}
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     )
   }
 </Base>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('.year-tab');
+    var groups = document.querySelectorAll('.year-group');
+    if (!tabs.length) return;
+
+    function show(year) {
+      tabs.forEach(function (tab) {
+        tab.classList.toggle('active', tab.dataset.year === year);
+      });
+      groups.forEach(function (group) {
+        group.hidden = !(year === 'all' || group.dataset.year === year);
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        show(tab.dataset.year);
+      });
+    });
+
+    var initial = document.querySelector('.year-tab.active') || tabs[0];
+    show(initial.dataset.year);
+  })();
+</script>
