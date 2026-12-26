@@ -1,0 +1,193 @@
+export type Publication = {
+  n: number;
+  year: number;
+  date: string;
+  title: string;
+  kind: string;
+  venue: string;
+  pages: string;
+  url?: string;
+};
+
+export const publications1: Publication[] = [
+  {
+    n: 1, year: 2015, date: '04 iyun 2015',
+    title: 'Bəxtiyar Vahabzadənin yaradıcılığında vətənpərvərlik mövzusu',
+    kind: 'konfrans materialı, tezis',
+    venue: 'Bəxtiyar Vahabzadənin anadan olmasının 90 illiyinə həsr olunmuş “Milli dəyərlər və istiqlal uğrunda mübarizələr” adlı respublika elmi konfransının materialları. // “Risalə” elmi araşdırmalar toplusunun xüsusi buraxılışı. № 11. AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı Muzeyi. Bakı',
+    pages: 'səh. 31-133',
+    url: 'https://risale.az/uploads/article/az/2015_1/Risale%2011-2015.pdf',
+  },
+  {
+    n: 2, year: 2016, date: '10-14 oktyabr 2016',
+    title: 'Qacarlar dövründə Təbriz şəhərində ədəbi-mədəni tərəqqi',
+    kind: 'konfrans materialı, tezis',
+    venue: 'International Youth Forum. // Integration processes of the world science in the 21st century. Ganja, Azerbaijan',
+    pages: 'səh. 453-456',
+  },
+  {
+    n: 3, year: 2016, date: '24 noyabr 2016',
+    title: 'Nizami yaradıcılığının fars ədəbiyyatına təsiri – Vəhşi Bafqi-Kirmani',
+    kind: 'konfrans materialı, tezis',
+    venue: 'Nizami Gəncəvinin anadan olmasının 875 illik yubileyinə həsr olunmuş “Nizami və dünya mədəniyyəti” mövzusunda respublika elmi konfransının materialları // AMEA Milli Azərbaycan Ədəbiyyatı Muzeyi. Bakı',
+    pages: 'səh. 105-108',
+  },
+  {
+    n: 4, year: 2017, date: '23 noyabr 2017',
+    title: 'Azərbaycan təzkirələri Qacarlar dövründə',
+    kind: 'konfrans materialı, tezis',
+    venue: '“Xətainin qılıncı və qələmi” mövzusunda Şah İsmayıl Səfəvinin anadan olmasının 530 illik yubileyinə həsr olunmuş respublika konfransı. // AMEA Milli Azərbaycan Ədəbiyyatı Muzeyi. Bakı. ISBN: 978-9952-8176-0-7',
+    pages: 'səh. 165-169',
+  },
+  {
+    n: 5, year: 2017, date: '2017',
+    title: 'Qacarlar sülaləsi və poeziya sənəti',
+    kind: 'elmi məqalə',
+    venue: '“Filologiya məsələləri” elmi jurnalı. № 20. // AMEA Məhəmməd Füzuli adına Əlyazmalar İnstitutu. Bakı: Elm və Təhsil',
+    pages: 'səh. 374-381',
+    url: 'http://www.filologiyameseleleri.net/pdf/2017/n20.pdf',
+  },
+  {
+    n: 6, year: 2017, date: '27-28 dekabr 2017',
+    title: 'XIX əsr fars ədəbiyyatının inkişafında Fətəli şah Qacarın rolu',
+    kind: 'konfrans materialı, tezis',
+    venue: 'Şərqşünaslıq fakültəsinin 95 illik yubileyinə həsr olunmuş “Şərqşünaslığın aktual problemləri” mövzusunda respublika konfransı. Bakı Dövlət Universiteti. Bakı',
+    pages: 'səh. 138-140',
+  },
+  {
+    n: 7, year: 2018, date: '2-3 mart 2018',
+    title: 'Literary chronicles of the Qajars’ epoch // Qacarlar dövrünün ədəbi salnamələri',
+    kind: 'konfrans materialı, tezis',
+    venue: '14th International Conference on Social Sciences. // Conference proceedings, published by EUSER. Journal of Social Sciences Education and Research. Goethe University. Frankfurt. Germany. Volume 12, № 1',
+    pages: 'səh. 184-187',
+    url: 'http://archive.sciendo.com/EJSER/ejser.2018.5.issue-1/ejser-2018-0019/ejser-2018-0019.pdf',
+  },
+  {
+    n: 8, year: 2018, date: '3-4 may 2018',
+    title: 'Azərbaycan Xalq Cümhuriyyətinin XX yüzillikdə İran ədəbi-mədəni mühitinə təsiri',
+    kind: 'konfrans materialı, tezis',
+    venue: '“Azərbaycanşünaslığın aktual problemləri” mövzusunda ümummilli lider Heydər Əliyevin anadan olmasının 95-ci ildönümünə həsr olunmuş IX beynəlxalq elmi konfransı. // Bakı Slavyan Universiteti. Bakı',
+    pages: 'səh. 99-101',
+    url: 'https://turkoloji.cu.edu.tr/pdf/baki_slavyan.pdf',
+  },
+  {
+    n: 9, year: 2018, date: '2018',
+    title: 'Fətəli şah Qacar – şair-hökmdar',
+    kind: 'elmi məqalə',
+    venue: '“Risalə” elmi araşdırmalar toplusu. № 14. // AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı Muzeyi. Bakı: Elm və təhsil',
+    pages: 'səh. 7-12',
+    url: 'http://risale.az/uploads/article/az/2018-1/Fatali%20shah%20Gajar-poet-ruler.pdf',
+  },
+  {
+    n: 10, year: 2018, date: '2018',
+    title: 'Fatali shah Qajar’s poetic heritage (Divani-Khaqan) // Fətəli şah Qacarın poetik irsi – “Divani-Xaqan”',
+    kind: 'elmi məqalə',
+    venue: 'Литература в контексти культури. Днепровский Национальный Университет имени Олеся Гончора, Киев. Выпуск 29',
+    pages: 'səh. 96-101',
+    url: 'http://www.dnu.dp.ua/docs/zbirniki/ffil/program_5cbe4e7a6a874.pdf',
+  },
+  {
+    n: 11, year: 2018, date: '10-12 oktyabr 2018',
+    title: 'فتحعلی شاه قاجار و مکتب حافظ // Fətəli şah Qacar və Hafiz məktəbi',
+    kind: 'konfrans materialı, məqalə',
+    venue: 'Hafiz Şiraziyə həsr olunmuş “Fars dili və ədəbiyyatı” Cəmiyyəti və Şiraz Universitetinin birgə keçirdiyi 13-cü beynəlxalq elmi konfrans. // Şiraz Universiteti, Şiraz, İran İslam Respublikası',
+    pages: 'səh. 4001-4008 (198)',
+  },
+  {
+    n: 12, year: 2018, date: '9-10 noyabr 2018',
+    title: 'M. Ə. Rəsulzadənin İranda ictimai-siyasi fəaliyyəti',
+    kind: 'konfrans materialı, məqalə',
+    venue: '“Azərbaycan Xalq Cumhuriyyəti və Qafqaz İslam Ordusu, Türk Dünyası Dövlətçilik İrsi” mövzusunda Azərbaycan Xalq Cümhuriyyətinin yaranmasının 100 illiyinə həsr olunmuş I Beynəlxalq Ağsu Simpoziumu. // “Miras” Mədəni İrsin Öyrənilməsinə Kömək İctimai Birliyi, Gürcüstan Qafqaz İrs Araşdırma İnstitutu və Odlar Yurdu Universiteti. Ağsu, Azərbaycan',
+    pages: 'səh. 75-82',
+  },
+  {
+    n: 13, year: 2018, date: '15-16 noyabr 2018',
+    title: 'Xəyyam rübailərinin Fətəli şah Qacarın bədii irsinə təsiri',
+    kind: 'konfrans materialı, tezis',
+    venue: 'Ömər Xəyyamın 970 illiyinə həsr olunmuş “Xalqları qovuşduran Xəyyam sözü” adlı beynəlxalq elmi konfrans // AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı Muzeyi. Bakı',
+    pages: 'səh. 213-216',
+  },
+  {
+    n: 14, year: 2019, date: '2019',
+    title: 'Qacarlar dövründə poeziyada dini meyllər',
+    kind: 'elmi məqalə',
+    venue: '“Gənc tədqiqatçı” elmi-praktiki jurnalı. № 2. // AMEA Gənc Alim və Mütəxəssislər Şurası. Bakı',
+    pages: 'səh. 185-191',
+    url: 'https://gencalimler.az/uploads/Genc_Tedqiqatc_N2_2019i.pdf',
+  },
+  {
+    n: 15, year: 2019, date: '2019',
+    title: 'Fətəli şah Qacar və klassik poeziya ənənələri',
+    kind: 'elmi məqalə',
+    venue: '“Azərbaycan ədəbiyyatşünaslığı” elmi jurnalı. № 1. // AMEA Nizami Gəncəvi adına Ədəbiyyat İnstitutu. Bakı',
+    pages: 'səh. 83-88',
+  },
+  {
+    n: 16, year: 2019, date: '1-4 avqust 2019',
+    title: 'Qacar sülaləsinin yazarları və şairləri və onların ədəbiyyata gətirdikləri yeniliklər',
+    kind: 'konfrans materialı, tezis',
+    venue: 'Al-Farabi 5-ci Beynəlxalq Sosial Elmlər konfransı. // İKSAD. Al-Farabi Yayın Evi. Bakı',
+    pages: 'səh. 109-111',
+  },
+  {
+    n: 17, year: 2019, date: '2019',
+    title: 'Fətəli şah Qacarın “Məcnuna tənə” məsnəvisi Nizami Gəncəvinin “Leyli və Məcnun” poemasının ənənələri kontekstində',
+    kind: 'elmi məqalə',
+    venue: '“Risalə” elmi araşdırmalar jurnalı. № 2 (17). // AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı muzeyi. Bakı',
+    pages: 'səh. 71-81',
+  },
+  {
+    n: 18, year: 2019, date: '2019',
+    title: 'Qacarlar sülaləsi dövründə poeziya və bazgəşt cərəyanı',
+    kind: 'elmi məqalə',
+    venue: '“Əlyazmalar yanmır” elmi jurnalı. № 2 (9). // AMEA Məhəmməd Füzuli adına Əlyazmalar İnstitutu. Bakı',
+    pages: 'səh. 97-105',
+    url: 'http://manuscript.az/mdb/mdpdf/MDB2-2019.pdf',
+  },
+  {
+    n: 19, year: 2019, date: '2019',
+    title: 'Qacarlar dövründə nəsrin inkişafı və bu dövrün tarixi-ədəbi mənzərəsi',
+    kind: 'elmi məqalə',
+    venue: '“Filologiya məsələləri” elmi jurnalı. № 11. // AMEA Məhəmməd Füzuli adına Əlyazmalar İnstitutu. Bakı',
+    pages: 'səh. 317-324',
+    url: 'http://www.filologiyameseleleri.net/pdf/2019/11n.pdf',
+  },
+  {
+    n: 20, year: 2020, date: '2020',
+    title: 'Fətəli şah Qacarın dövründə Qəznəvilər və Səlcuqilərin saray ədəbiyyatı ənənələrinin təcəssümü',
+    kind: 'elmi məqalə',
+    venue: '“Azərbaycan ədəbiyyatşünaslığı” elmi jurnalı. № 1. // AMEA Nizami Gəncəvi adına Ədəbiyyat İnstitutu. Bakı. ISSN 2709-2699',
+    pages: 'səh. 62-68',
+    url: 'https://literature.az/raAdmin/uploads/files/2021/03/10/22/beacb4775622a87dd225afee1def37ca.pdf',
+  },
+  {
+    n: 21, year: 2020, date: '2020',
+    title: 'Kaçarlar döneminde şiir ve nesirin gelişmesi',
+    kind: 'elmi məqalə',
+    venue: '“Atlas” International Journal Refereed on Social Sciences. Vol: 6, Issue: 34. Ankara',
+    pages: 'ss. 870-880 / səh. 413-417',
+    url: 'https://www.atlasjournal.net/Makaleler/262331389_4%20ID%20513.pdf',
+  },
+  {
+    n: 22, year: 2020, date: '02-04 dekabr 2020',
+    title: 'Rusiya–İran müharibələrinin Qacarlar dövrü ədəbiyyatında bədii əksi',
+    kind: 'konfrans materialı, məqalə',
+    venue: '“2020 UNESCO Bilge Tonyukuk yılı armağanı” 14. Uluslararası Türk kültürü, sanatı ve kültürel mirası koruma sempozyumu // sanat etkinlikleri. Selçuk Üniversitesi, Konya',
+    pages: 'səh. 335-340',
+  },
+  {
+    n: 23, year: 2020, date: '2020',
+    title: 'Şərq poeziyasında saqinamə janrı və Fətəli şah Qacarın saqinamələri',
+    kind: 'elmi məqalə',
+    venue: '“Risalə” elmi araşdırmalar jurnalı. № 19 (2). // AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı muzeyi. Bakı',
+    pages: 'səh. 31-42',
+    url: 'https://risale.az/uploads/article/az/2020%202/The%20genre%20of%20Saghiname%20in%20the%20Eastern%20poetry%20and%20saghiname%20of%20Fatali%20Shah%20Gajar.pdf',
+  },
+  {
+    n: 24, year: 2020, date: '23-25 dekabr 2020',
+    title: 'Qacarlar dövründə rus işğalının poeziyada inikası',
+    kind: 'konfrans materialı, tezis',
+    venue: '“Klassik Azərbaycan ədəbiyyatı və incəsənətinin milli özünütəsdiqdə və Mərkəzi Asiyadakı mədəni tərəqqidə yeri” mövzusunda Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı muzeyinin 80-ci ildönümünə həsr olunmuş beynəlxalq elmi konfransın materialları // AMEA Nizami Gəncəvi adına Milli Azərbaycan Ədəbiyyatı muzeyi. Bakı',
+    pages: 'səh. 47-48',
+  },
+];
