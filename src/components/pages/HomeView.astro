@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
-import { articleUrl, listArticles, slugOf } from '../../lib/articles';
+import { publications1 } from '../../data/publications-1';
+import { publications2 } from '../../data/publications-2';
 
 interface Props {
   lang: Locale;
@@ -10,12 +11,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const articles = await listArticles(lang);
 
-const years = [...new Set(articles.map((a) => a.data.date.getFullYear()))].sort((a, b) => b - a);
+const all = [...publications1, ...publications2].sort(
+  (a, b) => b.year - a.year || b.n - a.n,
+);
+const years = [...new Set(all.map((p) => p.year))].sort((a, b) => b - a);
 const groups = years.map((year) => ({
   year,
-  items: articles.filter((a) => a.data.date.getFullYear() === year),
+  items: all.filter((p) => p.year === year),
 }));
 const defaultYear = years[0] ?? null;
 ---
@@ -24,21 +27,22 @@ const defaultYear = years[0] ?? null;
   <LangSwitcher slot="langs" lang={lang} />
 
   {
-    articles.length === 0 ? (
+    all.length === 0 ? (
       <p class="empty">{t.emptyArticles}</p>
     ) : (
       <section class="archive">
         <nav class="year-tabs" aria-label="Years">
-          <button type="button" class="year-tab" data-year="all">
-            {t.allYears}
+          <button type="button" class="year-tab" data-year="all" style="z-index:100">
+            <span>{t.allYears}</span>
           </button>
-          {years.map((year) => (
+          {years.map((year, i) => (
             <button
               type="button"
               class:list={['year-tab', { active: year === defaultYear }]}
               data-year={String(year)}
+              style={`z-index:${99 - i}`}
             >
-              {year}
+              <span>{year}</span>
             </button>
           ))}
         </nav>
@@ -47,31 +51,27 @@ const defaultYear = years[0] ?? null;
           {groups.map((group) => (
             <div class="year-group" data-year={String(group.year)}>
               <ul class="entries">
-                {group.items.map((a) => (
+                {group.items.map((p) => (
                   <li class="entry">
-                    {a.data.thumbnail ? (
-                      <img class="thumb" src={a.data.thumbnail} alt="" loading="lazy" />
-                    ) : (
-                      <div class="thumb thumb-empty" aria-hidden="true" />
-                    )}
+                    <span class="pub-num">{p.n}</span>
                     <div class="entry-body">
                       <h3>
-                        <a href={articleUrl(lang, slugOf(a))}>{a.data.title}</a>
+                        {p.url ? (
+                          <a href={p.url} target="_blank" rel="noopener">{p.title}</a>
+                        ) : (
+                          p.title
+                        )}
                       </h3>
-                      <p class="entry-meta">
-                        {[a.data.journal, String(group.year)].filter(Boolean).join(' · ')}
-                      </p>
-                      <p class="entry-summary">{a.data.summary}</p>
-                      <div class="entry-actions">
-                        <a class="act" href={articleUrl(lang, slugOf(a))}>
-                          {t.viewOnline}
-                        </a>
-                        {a.data.pdf && (
-                          <a class="act" href={a.data.pdf} download>
-                            {t.download}
+                      <p class="entry-meta">{p.kind} · {p.date}</p>
+                      <p class="pub-venue">{p.venue}</p>
+                      <p class="pub-foot">
+                        <span>{p.pages}</span>
+                        {p.url && (
+                          <a class="act" href={p.url} target="_blank" rel="noopener">
+                            {t.viewOnline} ↗
                           </a>
                         )}
-                      </div>
+                      </p>
                     </div>
                   </li>
                 ))}
