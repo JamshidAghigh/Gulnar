@@ -218,3 +218,13 @@ body::after{
 }
 .year-tab > span{display:inline-block}
 .year-group[hidden]{display:none}
+
+.pub-num{
+  flex:0 0 2.6rem;
+  font-family:var(--serif);font-size:1.1rem;color:var(--accent);
+  text-align:center;padding-top:.2rem;
+  border-inline-end:1px solid var(--line);
+  margin-inline-end:.2rem;
+}
+.pub-venue{margin:0 0 .55rem;font-size:.85rem;color:var(--muted);line-height:1.75}
+.pub-foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:0;font-size:.82rem;color:var(--muted)}
