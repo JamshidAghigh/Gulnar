@@ -16,13 +16,16 @@ const t = ui[lang];
 const dir = lang === 'fa' ? 'rtl' : 'ltr';
 const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.tagline}`;
 
-const navHome: Record<Locale, string> = {
-  az: 'Ana səhifə',
-  fa: 'صفحه‌ی اصلی',
-  ru: 'Главная',
-  en: 'Home',
-  tr: 'Ana sayfa',
+const nav: Record<Locale, Record<string, string>> = {
+  az: { home: 'Ana səhifə', articles: 'Məqalələr', recitations: 'Deklamasiyalar', books: 'Kitablar', persian: 'Fars dili tədrisi', dissertation: 'PhD Dissertasiyası', certificates: 'Sertifikatlar', photos: 'Fotoqalereya' },
+  fa: { home: 'صفحه‌ی اصلی', articles: 'مقاله‌ها', recitations: 'دکلمه‌ها', books: 'کتاب‌ها', persian: 'آموزش زبان فارسی', dissertation: 'رساله‌ی دکتری', certificates: 'گواهی‌نامه‌ها', photos: 'عکس‌ها' },
+  ru: { home: 'Главная', articles: 'Статьи', recitations: 'Декламации', books: 'Книги', persian: 'Обучение персидскому', dissertation: 'Диссертация PhD', certificates: 'Сертификаты', photos: 'Фотографии' },
+  en: { home: 'Home', articles: 'Articles', recitations: 'Recitations', books: 'Books', persian: 'Persian Teaching', dissertation: 'PhD Dissertation', certificates: 'Certificates', photos: 'Photos' },
+  tr: { home: 'Ana sayfa', articles: 'Makaleler', recitations: 'Deklamasyonlar', books: 'Kitaplar', persian: 'Farsça Öğretimi', dissertation: 'Doktora Tezi', certificates: 'Sertifikalar', photos: 'Fotoğraflar' },
 };
+
+const base = lang === 'az' ? '' : `/${lang}`;
+const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`);
 ---
 
 <!doctype html>
@@ -46,7 +49,6 @@ const navHome: Record<Locale, string> = {
         <a class="brand" href={homeUrl(lang)}>
           <span class="brand-name">{t.siteName}</span>
           <span class="brand-tag">{t.tagline}</span>
-
         </a>
         <slot name="langs" />
       </div>
@@ -65,19 +67,19 @@ const navHome: Record<Locale, string> = {
       </aside>
 
       <nav class="dash">
-        <a href={homeUrl(lang)} class:list={[{ active: current === 'home' }]}>{navHome[lang]}</a>
-        <a href={articlesUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
-        <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
+        {['home', 'articles', 'recitations', 'books', 'persian', 'dissertation', 'certificates', 'photos'].map((s) => (
+          <a href={sectionUrl(s)} class:list={[{ active: current === s }]}>{nav[lang][s]}</a>
+        ))}
       </nav>
 
       <main class="content">
         <slot />
       </main>
 
-         <aside class="ornament">
+      <aside class="ornament">
         <slot name="aside">
           <p class="ornament-verse">
-            بشنو از نی چون شکایت می‌کند<br />از جدایی‌ها حکایت می‌کند
+            بشنو این نی چون شکایت می‌کند<br />از جدایی‌ها حکایت می‌کند
           </p>
         </slot>
         <img src="/vase.png" alt="" onerror="this.style.display='none'" />
