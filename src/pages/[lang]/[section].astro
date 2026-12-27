@@ -7,15 +7,20 @@ const SECTIONS = ['books', 'persian', 'dissertation', 'certificates', 'photos'] 
 export function getStaticPaths() {
   const locales = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
   const paths = [];
+
   for (const lang of locales) {
     for (const section of SECTIONS) {
       paths.push({ params: { lang, section } });
     }
   }
+
   return paths;
 }
 
-const { lang, section } = Astro.params as { lang: Locale; section: any };
+const { lang, section } = Astro.params as {
+  lang: Locale;
+  section: 'books' | 'persian' | 'dissertation' | 'certificates' | 'photos';
+};
 ---
 
 <SectionView lang={lang} section={section} />
