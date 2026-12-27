@@ -47,42 +47,39 @@ const navHome: Record<Locale, string> = {
           <span class="brand-name">{t.siteName}</span>
           <span class="brand-tag">{t.tagline}</span>
         </a>
-        <nav class="tabs">
-          <a href={articlesUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
-          <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
-        </nav>
         <slot name="langs" />
       </div>
     </header>
 
-    {wide ? (
-      <main class="wide-shell">
+    <div class="shell">
+      <aside class="sidebar">
+        <figure class="side-photo">
+          <figcaption class="side-caption">{t.museumName}</figcaption>
+          <img src="/museum.jpg" alt={t.museumName} onerror="this.style.display='none'" />
+        </figure>
+        <figure class="side-photo">
+          <img src="/gulnar.jpg" alt={t.personName} onerror="this.style.display='none'" />
+        </figure>
+        <p class="side-name">{t.personName}</p>
+      </aside>
+
+      <nav class="dash">
+        <a href={homeUrl(lang)} class:list={[{ active: current === 'home' }]}>{navHome[lang]}</a>
+        <a href={articlesUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
+        <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
+      </nav>
+
+      <main class="content">
         <slot />
       </main>
-    ) : (
-      <div class="shell">
-        <aside class="sidebar">
-          <figure class="side-photo">
-            <figcaption class="side-caption">{t.museumName}</figcaption>
-            <img src="/museum.jpg" alt={t.museumName} onerror="this.style.display='none'" />
-          </figure>
-          <figure class="side-photo">
-            <img src="/gulnar.jpg" alt={t.personName} onerror="this.style.display='none'" />
-          </figure>
-          <p class="side-name">{t.personName}</p>
 
-          <nav class="side-nav">
-            <a href={homeUrl(lang)} class:list={[{ active: current === 'home' }]}>{navHome[lang]}</a>
-            <a href={articlesUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
-            <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
-          </nav>
-        </aside>
-
-        <main class="content">
-          <slot />
-        </main>
-      </div>
-    )}
+      <aside class="ornament" aria-hidden="true">
+        <p class="ornament-verse">
+          بشنو این نی چون شکایت می‌کند<br />از جدایی‌ها حکایت می‌کند
+        </p>
+        <img src="/vase.png" alt="" onerror="this.style.display='none'" />
+      </aside>
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
