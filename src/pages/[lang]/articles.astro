@@ -1,0 +1,12 @@
+---
+import HomeView from '../../components/pages/HomeView.astro';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<HomeView lang={lang} />
