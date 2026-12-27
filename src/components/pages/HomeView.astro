@@ -104,9 +104,19 @@ const defaultYear = years[0] ?? null;
       });
     }
 
+    function scrollToList() {
+      var archive = document.querySelector('.archive');
+      if (!archive) return;
+      var header = document.querySelector('.topbar');
+      var hh = header ? header.offsetHeight : 0;
+      var top = archive.getBoundingClientRect().top + window.pageYOffset - hh;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         show(tab.dataset.year);
+        scrollToList();
       });
     });
 
