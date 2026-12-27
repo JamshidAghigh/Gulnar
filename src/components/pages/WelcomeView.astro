@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import { ui, type Locale } from '../../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const emails = [
+  'gulnarjafarzade2002@gmail.com',
+  'g.aqiq@litmuseum.science.az',
+  'gulnar.eqiq@baau.edu.az',
+];
+---
+
+<Base lang={lang} current="home" wide>
+  <LangSwitcher slot="langs" lang={lang} />
+
+  <div class="welcome">
+    <div class="welcome-verse" aria-hidden="true">
+      بشنو این نی چون شکایت می‌کند<br />از جدایی‌ها حکایت می‌کند
+    </div>
+
+    <div class="welcome-inner">
+      <figure class="welcome-photo">
+        <img src="/gulnar.jpg" alt={t.personName} />
+      </figure>
+      <div class="welcome-text">
+        <h1>{t.personName}</h1>
+        <p class="welcome-role">{t.tagline}</p>
+        <p class="welcome-museum">{t.museumName}</p>
+      </div>
+    </div>
+
+    <section class="welcome-bio">
+      <h2>Təhsil və elmi fəaliyyət</h2>
+      <dl>
+        <dt>Bakalavr</dt>
+        <dd>Bakı Dövlət Universiteti, Şərqşünaslıq fakültəsi, Fars dili və ədəbiyyatı ixtisası (1998)</dd>
+
+        <dt>Magistr</dt>
+        <dd>Bakı Dövlət Universiteti, Şərqşünaslıq fakültəsi, Fars dili və ədəbiyyatı ixtisası (2000)</dd>
+
+        <dt>PhD</dt>
+        <dd>Filologiya üzrə fəlsəfə doktoru — Dünya ədəbiyyatı / İran ədəbiyyatı (5718.01) və Azərbaycan ədəbiyyatı (5716.01) ixtisası üzrə (2021)</dd>
+
+        <dt>Dissertasiya</dt>
+        <dd>“Fətəli şah Qacarın poetik irsi və şahzadə şairlər”</dd>
+
+        <dt>Vəzifə</dt>
+        <dd>Azərbaycan Respublikası Mədəniyyət Nazirliyi, Nizami Gəncəvi adına Milli Azərbaycan ədəbiyyatı Muzeyi — Rəqəmsallaşdırma, əlyazmaların tədqiqi və nəşr resursları şöbəsinin müdiri</dd>
+
+        <dt>Pedaqoji fəaliyyət</dt>
+        <dd>Bakı Avrasiya Universiteti, Xarici dil və ədəbiyyat kafedrası — Fars dili tədrisi</dd>
+      </dl>
+    </section>
+
+    <section class="welcome-contact">
+      {emails.map((email) => (
+        <a href={`mailto:${email}`}>{email}</a>
+      ))}
+    </section>
+  </div>
+</Base>
