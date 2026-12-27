@@ -339,7 +339,7 @@ body::before,body::after{display:none}
   max-width:100%;
   padding:2.5rem 2rem 4rem;
   display:grid;
-  grid-template-columns:15rem 13rem minmax(0,60rem) minmax(8rem,1fr);
+  grid-template-columns:14rem 17rem minmax(0,1fr) 8rem;
   gap:2rem;
   align-items:start;
 }
@@ -367,7 +367,7 @@ body::before,body::after{display:none}
 }
 .ornament img{width:100%;max-width:9rem;height:auto;display:block}
 
-@media(max-width:80rem){
+@media(max-width:70rem){
   .shell{grid-template-columns:15rem minmax(0,1fr);gap:1.75rem}
   .dash{
     grid-column:1/-1;position:static;flex-direction:row;flex-wrap:wrap;
