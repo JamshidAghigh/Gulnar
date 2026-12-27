@@ -450,3 +450,4 @@ body::before,body::after{display:none}
 .dash a:hover{color:var(--accent);background:var(--paper2)}
 .dash a.active{color:#fff}
 
+
