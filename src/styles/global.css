@@ -270,3 +270,8 @@ a{color:var(--accent)}
 .dash a{font-weight:700;color:#0f1b3d;font-size:1.02rem}
 .dash a:hover{color:var(--accent)}
 .dash a.active{color:#fff}
+
+:root{--header-h:5.4rem}
+.topbar-inner{min-height:var(--header-h)}
+.sidebar,.dash,.ornament{top:calc(var(--header-h) + 2.5rem)}
+.archive{margin-top:0}
