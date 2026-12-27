@@ -267,3 +267,6 @@ a{color:var(--accent)}
   .topbar-inner,.footer-inner{padding-inline:1rem}
   .site-footer{font-size:.72rem}
 }
+.dash a{font-weight:700;color:#0f1b3d;font-size:1.02rem}
+.dash a:hover{color:var(--accent)}
+.dash a.active{color:#fff}
