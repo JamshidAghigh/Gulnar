@@ -26,6 +26,11 @@ const defaultYear = years[0] ?? null;
 <Base lang={lang} current="articles">
   <LangSwitcher slot="langs" lang={lang} />
 
+  <Fragment slot="aside">
+    <p class="ornament-verse">Məqalələr<br />2015 — 2026</p>
+  </Fragment>
+
+
   {
     all.length === 0 ? (
       <p class="empty">{t.emptyArticles}</p>
