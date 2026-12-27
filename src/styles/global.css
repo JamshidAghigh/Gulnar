@@ -330,3 +330,56 @@ body{display:block;overflow:visible}
   .welcome-bio dd{margin-bottom:.8rem}
 }
 
+:root{--max:100%}
+.topbar-inner{padding:1.2rem 2rem}
+.footer-inner{padding:.7rem 2rem}
+body::before,body::after{display:none}
+
+.shell{
+  max-width:100%;
+  padding:2.5rem 2rem 4rem;
+  display:grid;
+  grid-template-columns:15rem 13rem minmax(0,60rem) minmax(8rem,1fr);
+  gap:2rem;
+  align-items:start;
+}
+.sidebar{position:sticky;top:5rem}
+.dash{
+  position:sticky;top:5rem;
+  display:flex;flex-direction:column;gap:.2rem;
+  padding-inline-start:1rem;
+  border-inline-start:1px solid var(--line);
+}
+.dash a{
+  font-family:var(--serif);font-size:.95rem;letter-spacing:.04em;
+  color:var(--muted);text-decoration:none;
+  padding:.4rem .7rem;border-radius:3px;
+}
+.dash a:hover{background:var(--paper2);color:var(--accent)}
+.dash a.active{background:var(--accent);color:#fff}
+
+.ornament{position:sticky;top:5rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.ornament-verse{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:1rem;line-height:2.3;
+  color:rgba(27,63,156,.32);
+  text-align:center;margin:0;
+}
+.ornament img{width:100%;max-width:9rem;height:auto;display:block}
+
+@media(max-width:80rem){
+  .shell{grid-template-columns:15rem minmax(0,1fr);gap:1.75rem}
+  .dash{
+    grid-column:1/-1;position:static;flex-direction:row;flex-wrap:wrap;
+    border-inline-start:0;padding-inline-start:0;
+    border-bottom:1px solid var(--line);padding-bottom:.75rem;
+  }
+  .ornament{display:none}
+}
+@media(max-width:52rem){
+  .shell{grid-template-columns:1fr;padding:1.75rem 1rem 3rem}
+  .sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
+  .side-photo{width:5.5rem;flex:0 0 5.5rem;margin:0}
+  .side-name{margin:0;font-size:1rem}
+  .topbar-inner,.footer-inner{padding-inline:1rem}
+}
