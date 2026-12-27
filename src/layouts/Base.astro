@@ -15,6 +15,14 @@ const { lang, title, description, wide = false, current } = Astro.props;
 const t = ui[lang];
 const dir = lang === 'fa' ? 'rtl' : 'ltr';
 const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.tagline}`;
+
+const navHome: Record<Locale, string> = {
+  az: 'Ana səhifə',
+  fa: 'صفحه‌ی اصلی',
+  ru: 'Главная',
+  en: 'Home',
+  tr: 'Ana sayfa',
+};
 ---
 
 <!doctype html>
@@ -62,6 +70,12 @@ const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.
             <img src="/gulnar.jpg" alt={t.personName} onerror="this.style.display='none'" />
           </figure>
           <p class="side-name">{t.personName}</p>
+
+          <nav class="side-nav">
+            <a href={homeUrl(lang)} class:list={[{ active: current === 'home' }]}>{navHome[lang]}</a>
+            <a href={articlesUrl(lang)} class:list={[{ active: current === 'articles' }]}>{t.navArticles}</a>
+            <a href={recitationsUrl(lang)} class:list={[{ active: current === 'recitations' }]}>{t.navRecitations}</a>
+          </nav>
         </aside>
 
         <main class="content">
