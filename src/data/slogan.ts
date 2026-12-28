@@ -5,7 +5,7 @@ az: 'Ədəbiyyatın yaşadığı, biliyin danışdığı yer',
 en: 'Where Literature Lives, Knowledge Speaks',
 tr: 'Edebiyatın yaşadığı, bilginin konuştuğu yer',
 ru: 'Где живёт литература и говорит знание',
-fa: 'جایی برای زیستن ادبیات و سخن گفتن دانش',
+fa: 'جایی که ادبیات زنده است و دانش سخن می‌گوید',
 };
 
 export const sloganSub: Record<Locale, string> = {
