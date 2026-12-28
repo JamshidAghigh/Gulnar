@@ -1,11 +1,11 @@
 import type { Locale } from '../i18n/ui';
 
 export const slogan: Record<Locale, string> = {
-  az: 'Ədəbiyyatın yaşadığı, biliyin danışdığı yer',
-  en: 'Where Literature Lives, Knowledge Speaks',
-  tr: 'Edebiyatın yaşadığı, bilginin konuştuğu yer',
-  ru: 'Там, где живёт литература, говорит знание',
-  fa: 'آنجا که ادبیات زنده است، دانش سخن می‌گوید',
+az: 'Ədəbiyyatın yaşadığı, biliyin danışdığı yer',
+en: 'Where Literature Lives, Knowledge Speaks',
+tr: 'Edebiyatın yaşadığı, bilginin konuştuğu yer',
+ru: 'Где живёт литература и говорит знание',
+fa: 'جایی برای زیستن ادبیات و سخن گفتن دانش',
 };
 
 export const sloganSub: Record<Locale, string> = {
