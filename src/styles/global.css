@@ -337,7 +337,7 @@ a{color:var(--accent)}
 .footer-tag{font-size:.7rem;font-weight:600;color:#dbe6fa;margin:0;letter-spacing:.1em}
 .social a svg{width:14px;height:14px}
 
-:root{--header-h:2.4rem}
+:root{--header-h:3.4rem}
 .hero-sub{
   font-size:.75rem;font-weight:400;
   letter-spacing:.18em;color:#c3d3f0;
