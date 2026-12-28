@@ -354,3 +354,23 @@ a{color:var(--accent)}
   letter-spacing:.18em;color:#c3d3f0;line-height:1.5;
 }
 :root{--bg:#d9d8f4}
+
+.welcome-contact{
+  margin-top:1.25rem;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1.25rem 1.75rem;
+}
+.welcome-contact h2{
+  font-family:var(--serif);font-size:1.15rem;color:var(--accent);
+  margin:0 0 .9rem;padding-bottom:.45rem;
+  border-bottom:1px solid var(--line);letter-spacing:.05em;
+}
+.contact-list{display:flex;flex-wrap:wrap;gap:.6rem}
+.contact-list a{
+  font-size:.85rem;text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;
+  padding:.35rem 1rem;color:var(--accent);background:#fff;
+}
+.contact-list a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
