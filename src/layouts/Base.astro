@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ui, type Locale } from '../i18n/ui';
 import { articlesUrl, homeUrl, recitationsUrl } from '../lib/articles';
+import { slogan } from '../data/slogan';
 
 interface Props {
   lang: Locale;
@@ -51,7 +52,7 @@ const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`
           <span class="brand-tag">{t.tagline}</span>
         </a>
         <div class="slogan">
-          <p class="slogan-main">Where Literature Lives, Knowledge Speaks.</p>
+          <p class="slogan-main">{slogan[lang]}</p>
         </div>
         <slot name="langs" />
       </div>
