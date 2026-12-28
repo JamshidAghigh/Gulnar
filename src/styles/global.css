@@ -294,7 +294,7 @@ a{color:var(--accent)}
   color:#fff;margin:0;line-height:1.4;
 }
 .slogan-sub{
-  font-size:.72rem;letter-spacing:.14em;color:#a9bce4;
+  font-size:.82rem;letter-spacing:.14em;color:#a9bce4;
   margin:.15rem 0 0;font-weight:400;
 }
 .langs{flex:0 0 auto;margin-inline-start:0}
