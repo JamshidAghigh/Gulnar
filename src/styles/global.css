@@ -310,7 +310,7 @@ a{color:var(--accent)}
   .footer-tag{display:none}
 }
 
-:root{--header-h:3.2rem}
+:root{--header-h:3.8rem}
 
 .topbar-inner{
   display:flex;align-items:center;justify-content:space-between;
