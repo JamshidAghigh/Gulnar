@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
 import { sloganSub } from '../../data/slogan';
+import { about } from '../../data/about';
 
 interface Props {
   lang: Locale;
@@ -10,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+const a = about[lang];
 
 const emails = [
   'gulnarjafarzade2002@gmail.com',
@@ -30,35 +32,26 @@ const emails = [
       </div>
       <p class="hero-sub">{sloganSub[lang]}</p>
     </div>
-
   </section>
 
   <section class="welcome-bio">
-    <h2>Təhsil və elmi fəaliyyət</h2>
+    <h2>{a.title}</h2>
     <dl>
-      <dt>Bakalavr</dt>
-      <dd>Bakı Dövlət Universiteti, Şərqşünaslıq fakültəsi, Fars dili və ədəbiyyatı ixtisası (1998)</dd>
-
-      <dt>Magistr</dt>
-      <dd>Bakı Dövlət Universiteti, Şərqşünaslıq fakültəsi, Fars dili və ədəbiyyatı ixtisası (2000)</dd>
-
-      <dt>PhD</dt>
-      <dd>Filologiya üzrə fəlsəfə doktoru — Dünya ədəbiyyatı / İran ədəbiyyatı (5718.01) və Azərbaycan ədəbiyyatı (5716.01) ixtisası üzrə (2021)</dd>
-
-      <dt>Dissertasiya</dt>
-      <dd>“Fətəli şah Qacarın poetik irsi və şahzadə şairlər”</dd>
-
-      <dt>Vəzifə</dt>
-      <dd>Azərbaycan Respublikası Mədəniyyət Nazirliyi, Nizami Gəncəvi adına Milli Azərbaycan ədəbiyyatı Muzeyi — Rəqəmsallaşdırma, əlyazmaların tədqiqi və nəşr resursları şöbəsinin müdiri</dd>
-
-      <dt>Pedaqoji fəaliyyət</dt>
-      <dd>Bakı Avrasiya Universiteti, Xarici dil və ədəbiyyat kafedrası — Fars dili tədrisi</dd>
+      {a.rows.map((row) => (
+        <Fragment>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </Fragment>
+      ))}
     </dl>
   </section>
 
   <section class="welcome-contact">
-    {emails.map((email) => (
-      <a href={`mailto:${email}`}>{email}</a>
-    ))}
+    <h2>{a.contactTitle}</h2>
+    <div class="contact-list">
+      {emails.map((email) => (
+        <a href={`mailto:${email}`}>{email}</a>
+      ))}
+    </div>
   </section>
 </Base>
