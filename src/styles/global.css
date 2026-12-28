@@ -285,3 +285,27 @@ a{color:var(--accent)}
 
 .year-tabs{background:#fff}
 .year-tabs{box-shadow:0 6px 12px -8px rgba(20,34,74,.35)}
+
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.brand{flex:0 0 auto}
+.slogan{flex:1 1 auto;text-align:center;min-width:0}
+.slogan-main{
+  font-family:var(--serif);font-size:1.05rem;letter-spacing:.06em;
+  color:#fff;margin:0;line-height:1.4;
+}
+.slogan-sub{
+  font-size:.72rem;letter-spacing:.14em;color:#a9bce4;
+  margin:.15rem 0 0;font-weight:400;
+}
+.langs{flex:0 0 auto;margin-inline-start:0}
+
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.footer-tag{
+  flex:1 1 auto;text-align:center;margin:0;
+  font-size:.72rem;letter-spacing:.12em;color:#a9bce4;
+}
+
+@media(max-width:60rem){
+  .slogan{display:none}
+  .footer-tag{display:none}
+}
