@@ -40,7 +40,7 @@ const emails = [
       {a.rows.map((row) => (
         <Fragment>
           <dt>{row.label}</dt>
-          <dd>{row.value}</dd>
+          <dd set:html={row.value} />
         </Fragment>
       ))}
     </dl>
