@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
+import { sloganSub } from '../../data/slogan';
 
 interface Props {
   lang: Locale;
@@ -22,10 +23,12 @@ const emails = [
 
   <section class="hero">
     <img class="hero-img" src="/library.jpg" alt="" onerror="this.style.display='none'" />
-        <div class="hero-overlay">
-      <h1>{t.personName}</h1>
-      <p>{t.tagline}</p>
-      <p class="hero-sub">Books · Manuscripts · Research · Literature</p>
+    <div class="hero-overlay">
+      <div class="hero-left">
+        <h1>{t.personName}</h1>
+        <p>{t.tagline}</p>
+      </div>
+      <p class="hero-sub">{sloganSub[lang]}</p>
     </div>
 
   </section>
