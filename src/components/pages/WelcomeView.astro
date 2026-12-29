@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
 import { sloganSub } from '../../data/slogan';
-import { about } from '../../data/about';
 
 interface Props {
   lang: Locale;
@@ -11,13 +10,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const a = about[lang];
 
-const emails = [
-  'gulnarjafarzade2002@gmail.com',
-  'g.aqiq@litmuseum.science.az',
-  'gulnar.eqiq@baau.edu.az',
-];
+const welcome: Record<Locale, string> = {
+  az: 'Bu sayt klassik Şərq ədəbiyyatına həsr olunmuşdur: məqalələr, kitablar, deklamasiyalar və əlyazma tədqiqatları.',
+  en: 'This site is devoted to classical Eastern literature: articles, books, recitations and manuscript research.',
+  tr: 'Bu site klasik Doğu edebiyatına adanmıştır: makaleler, kitaplar, deklamasyonlar ve el yazması araştırmaları.',
+  ru: 'Этот сайт посвящён классической литературе Востока: статьи, книги, декламации и исследования рукописей.',
+  fa: 'این سایت به ادبیات کلاسیک شرق اختصاص دارد: مقاله‌ها، کتاب‌ها، دکلمه‌ها و پژوهش‌های نسخه‌های خطی.',
+};
 ---
 
 <Base lang={lang} current="home">
@@ -34,24 +34,5 @@ const emails = [
     </div>
   </section>
 
-  <section class="welcome-bio">
-    <h2>{a.title}</h2>
-    <dl>
-      {a.rows.map((row) => (
-        <Fragment>
-          <dt>{row.label}</dt>
-          <dd set:html={row.value} />
-        </Fragment>
-      ))}
-    </dl>
-  </section>
-
-  <section class="welcome-contact">
-    <h2>{a.contactTitle}</h2>
-    <div class="contact-list">
-      {emails.map((email) => (
-        <a href={`mailto:${email}`}>{email}</a>
-      ))}
-    </div>
-  </section>
+  <p class="welcome-note">{welcome[lang]}</p>
 </Base>
