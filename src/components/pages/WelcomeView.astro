@@ -10,14 +10,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-
-const welcome: Record<Locale, string> = {
-  az: 'Bu sayt klassik Şərq ədəbiyyatına həsr olunmuşdur: məqalələr, kitablar, deklamasiyalar və əlyazma tədqiqatları.',
-  en: 'This site is devoted to classical Eastern literature: articles, books, recitations and manuscript research.',
-  tr: 'Bu site klasik Doğu edebiyatına adanmıştır: makaleler, kitaplar, deklamasyonlar ve el yazması araştırmaları.',
-  ru: 'Этот сайт посвящён классической литературе Востока: статьи, книги, декламации и исследования рукописей.',
-  fa: 'این سایت به ادبیات کلاسیک شرق اختصاص دارد: مقاله‌ها، کتاب‌ها، دکلمه‌ها و پژوهش‌های نسخه‌های خطی.',
-};
 ---
 
 <Base lang={lang} current="home">
@@ -34,5 +26,7 @@ const welcome: Record<Locale, string> = {
     </div>
   </section>
 
-  <p class="welcome-note">{welcome[lang]}</p>
+  <figure class="welcome-poets">
+    <img src="/poets.jpg" alt="Klassik Şərq şairləri" />
+  </figure>
 </Base>
