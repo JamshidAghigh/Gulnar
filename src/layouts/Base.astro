@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, type Locale } from '../i18n/ui';
-import { articlesUrl, homeUrl, recitationsUrl } from '../lib/articles';
+import { homeUrl } from '../lib/articles';
 import { slogan } from '../data/slogan';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   wide?: boolean;
-  current?: 'home' | 'articles' | 'recitations' | 'books' | 'persian' | 'dissertation' | 'certificates' | 'photos';
+  current?: string;
 }
 
 const { lang, title, description, wide = false, current } = Astro.props;
@@ -18,15 +18,94 @@ const dir = lang === 'fa' ? 'rtl' : 'ltr';
 const pageTitle = title ? `${title} — ${t.siteName}` : `${t.siteName} — ${t.tagline}`;
 
 const nav: Record<Locale, Record<string, string>> = {
-  az: { home: 'Ana səhifə', articles: 'Məqalələr', recitations: 'Deklamasiyalar', books: 'Kitablar', persian: 'Fars dili tədrisi', dissertation: 'PhD Dissertasiyası', certificates: 'Sertifikatlar', photos: 'Fotoqalereya' },
-  fa: { home: 'صفحه‌ی اصلی', articles: 'مقاله‌ها', recitations: 'دکلمه‌ها', books: 'کتاب‌ها', persian: 'آموزش زبان فارسی', dissertation: 'رساله‌ی دکتری', certificates: 'گواهی‌نامه‌ها', photos: 'عکس‌ها' },
-  ru: { home: 'Главная', articles: 'Статьи', recitations: 'Декламации', books: 'Книги', persian: 'Обучение персидскому', dissertation: 'Диссертация PhD', certificates: 'Сертификаты', photos: 'Фотографии' },
-  en: { home: 'Home', articles: 'Articles', recitations: 'Recitations', books: 'Books', persian: 'Persian Teaching', dissertation: 'PhD Dissertation', certificates: 'Certificates', photos: 'Photos' },
-  tr: { home: 'Ana sayfa', articles: 'Makaleler', recitations: 'Deklamasyonlar', books: 'Kitaplar', persian: 'Farsça Öğretimi', dissertation: 'Doktora Tezi', certificates: 'Sertifikalar', photos: 'Fotoğraflar' },
+  az: {
+    home: 'Ana səhifə',
+    articles: 'Məqalələr',
+    dissertation: 'Dissertasiya',
+    books: 'Kitablar',
+    certificates: 'Sertifikatlar',
+    persian: 'Fars dili',
+    'persian-literature': 'Fars ədəbiyyatı',
+    recitations: 'Deklamasiyalar',
+    photos: 'Fotoqalereya',
+    biography: 'Bioqrafiya',
+    experience: 'Peşəkar fəaliyyət',
+    education: 'Təhsil',
+    contact: 'Əlaqə',
+  },
+  en: {
+    home: 'Home',
+    articles: 'Articles',
+    dissertation: 'Thesis',
+    books: 'Books & Publications',
+    certificates: 'Certificates',
+    persian: 'Persian Language',
+    'persian-literature': 'Persian Literature',
+    recitations: 'Recitations',
+    photos: 'Photo Gallery',
+    biography: 'Biography',
+    experience: 'Professional Experience',
+    education: 'Education',
+    contact: 'Contact',
+  },
+  tr: {
+    home: 'Ana sayfa',
+    articles: 'Makaleler',
+    dissertation: 'Tez',
+    books: 'Kitaplar',
+    certificates: 'Sertifikalar',
+    persian: 'Fars Dili',
+    'persian-literature': 'Fars Edebiyatı',
+    recitations: 'Deklamasyonlar',
+    photos: 'Fotoğraf Galerisi',
+    biography: 'Biyografi',
+    experience: 'Mesleki Deneyim',
+    education: 'Eğitim',
+    contact: 'İletişim',
+  },
+  ru: {
+    home: 'Главная',
+    articles: 'Статьи',
+    dissertation: 'Диссертация',
+    books: 'Книги',
+    certificates: 'Сертификаты',
+    persian: 'Персидский язык',
+    'persian-literature': 'Персидская литература',
+    recitations: 'Декламации',
+    photos: 'Фотогалерея',
+    biography: 'Биография',
+    experience: 'Профессиональный опыт',
+    education: 'Образование',
+    contact: 'Контакты',
+  },
+  fa: {
+    home: 'صفحه‌ی اصلی',
+    articles: 'مقاله‌ها',
+    dissertation: 'پایان‌نامه',
+    books: 'کتاب‌ها و انتشارات',
+    certificates: 'سرتیفیکت‌ها',
+    persian: 'زبان فارسی',
+    'persian-literature': 'ادبیات فارسی',
+    recitations: 'دکلمه‌ها',
+    photos: 'گالری عکس',
+    biography: 'زندگی‌نامه',
+    experience: 'تجربه‌ی حرفه‌ای',
+    education: 'تحصیلات',
+    contact: 'تماس با من',
+  },
+};
+
+const groups: Record<Locale, { works: string; lang: string; audio: string; about: string }> = {
+  az: { works: 'Əsərlər və Tədqiqat', lang: 'Dil və Ədəbiyyat', audio: 'Səs və Görüntü', about: 'Haqqımda' },
+  en: { works: 'Works & Research', lang: 'Language & Literature', audio: 'Audio & Visual', about: 'About Me' },
+  tr: { works: 'Eserler ve Araştırma', lang: 'Dil ve Edebiyat', audio: 'Ses ve Görüntü', about: 'Hakkımda' },
+  ru: { works: 'Труды и исследования', lang: 'Язык и литература', audio: 'Аудио и видео', about: 'Обо мне' },
+  fa: { works: 'آثار و پژوهش', lang: 'زبان و ادبیات', audio: 'صدا و تصویر', about: 'درباره من' },
 };
 
 const base = lang === 'az' ? '' : `/${lang}`;
-const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`);
+const u = (s: string) => `${base}/${s}`;
+const g = groups[lang];
 ---
 
 <!doctype html>
@@ -56,7 +135,6 @@ const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`
         </div>
         <slot name="langs" />
       </div>
-
     </header>
 
     <div class="shell">
@@ -72,9 +150,28 @@ const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`
       </aside>
 
       <nav class="dash">
-        {['home', 'articles', 'recitations', 'books', 'persian', 'dissertation', 'certificates', 'photos'].map((s) => (
-          <a href={sectionUrl(s)} class:list={[{ active: current === s }]}>{nav[lang][s]}</a>
-        ))}
+        <a href={homeUrl(lang)} class:list={[{ active: current === 'home' }]}>{nav[lang].home}</a>
+
+        <p class="dash-group">{g.works}</p>
+        <a href={u('articles')} class:list={[{ active: current === 'articles' }]}>{nav[lang].articles}</a>
+        <a href={u('dissertation')} class:list={[{ active: current === 'dissertation' }]}>{nav[lang].dissertation}</a>
+        <a href={u('books')} class:list={[{ active: current === 'books' }]}>{nav[lang].books}</a>
+        <a href={u('certificates')} class:list={[{ active: current === 'certificates' }]}>{nav[lang].certificates}</a>
+
+        <p class="dash-group">{g.lang}</p>
+        <a href={u('persian')} class:list={[{ active: current === 'persian' }]}>{nav[lang].persian}</a>
+        <a href={u('persian-literature')} class:list={[{ active: current === 'persian-literature' }]}>{nav[lang]['persian-literature']}</a>
+
+        <p class="dash-group">{g.audio}</p>
+        <a href={u('recitations')} class:list={[{ active: current === 'recitations' }]}>{nav[lang].recitations}</a>
+        <a href={u('photos')} class:list={[{ active: current === 'photos' }]}>{nav[lang].photos}</a>
+
+        <p class="dash-group">{g.about}</p>
+        <a href={`${u('about')}#biography`} class:list={[{ active: current === 'about' }]}>{nav[lang].biography}</a>
+        <a href={`${u('about')}#experience`}>{nav[lang].experience}</a>
+        <a href={`${u('about')}#education`}>{nav[lang].education}</a>
+
+        <a href={u('contact')} class:list={[{ active: current === 'contact' }]}>{nav[lang].contact}</a>
       </nav>
 
       <main class="content">
@@ -84,7 +181,7 @@ const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`
       <aside class="ornament">
         <slot name="aside">
           <p class="ornament-verse">
-            کسی کز عشق خالی شد فسرده‌ست<br />گرش صد جان بود بی‌عشق مرده‌ست<br />                   حکیم نظامی گنجوی
+            بشنو این نی چون شکایت می‌کند<br />از جدایی‌ها حکایت می‌کند
           </p>
         </slot>
         <img src="/vase.png" alt="" onerror="this.style.display='none'" />
@@ -95,22 +192,21 @@ const sectionUrl = (s: string) => (s === 'home' ? homeUrl(lang) : `${base}/${s}`
       <div class="footer-inner">
         <p class="footer-copy">{t.footer}</p>
         <p class="footer-tag">Personal Literary &amp; Academic Website</p>
-
         <nav class="social" aria-label="Social">
           <a href="#" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
           </a>
           <a href="#" aria-label="Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 12 18.6 6.6 6.6 0 0 0 12 5.4zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.9-11.1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 12 18.6 6.6 6.6 0 0 0 12 5.4zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.9-11.1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg>
           </a>
           <a href="#" aria-label="YouTube" title="YouTube">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg>
           </a>
           <a href="#" aria-label="Telegram" title="Telegram">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.2 11.8c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.5.2 1.3 1z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.2 11.8c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.5.2 1.3 1z"/></svg>
           </a>
           <a href="#" aria-label="LinkedIn" title="LinkedIn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.5 4.7 5.8V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.5 4.7 5.8V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
           </a>
         </nav>
       </div>
