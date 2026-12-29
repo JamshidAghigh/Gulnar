@@ -2,21 +2,34 @@
 import Base from '../../layouts/Base.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import { ui, type Locale } from '../../i18n/ui';
+import { about } from '../../data/about';
 
 interface Props {
   lang: Locale;
-  section: 'books' | 'persian' | 'dissertation' | 'certificates' | 'photos';
+  section:
+    | 'about'
+    | 'books'
+    | 'persian'
+    | 'persian-literature'
+    | 'dissertation'
+    | 'certificates'
+    | 'photos'
+    | 'contact';
 }
 
 const { lang, section } = Astro.props;
 const t = ui[lang];
+const a = about[lang];
 
 const titles: Record<string, Record<Locale, string>> = {
+  about: { az: 'Haqqımda', fa: 'درباره من', ru: 'Обо мне', en: 'About Me', tr: 'Hakkımda' },
   books: { az: 'Kitablar', fa: 'کتاب‌ها', ru: 'Книги', en: 'Books', tr: 'Kitaplar' },
-  persian: { az: 'Fars dili tədrisi', fa: 'آموزش زبان فارسی', ru: 'Обучение персидскому языку', en: 'Persian Language Teaching', tr: 'Farsça Öğretimi' },
-  dissertation: { az: 'PhD Dissertasiyası', fa: 'رساله‌ی دکتری', ru: 'Диссертация PhD', en: 'PhD Dissertation', tr: 'Doktora Tezi' },
-  certificates: { az: 'Sertifikatlar', fa: 'گواهی‌نامه‌ها', ru: 'Сертификаты', en: 'Certificates', tr: 'Sertifikalar' },
+  persian: { az: 'Fars dili', fa: 'زبان فارسی', ru: 'Персидский язык', en: 'Persian Language', tr: 'Fars Dili' },
+  'persian-literature': { az: 'Fars ədəbiyyatı', fa: 'ادبیات فارسی', ru: 'Персидская литература', en: 'Persian Literature', tr: 'Fars Edebiyatı' },
+  dissertation: { az: 'Dissertasiya', fa: 'پایان‌نامه', ru: 'Диссертация', en: 'Dissertation', tr: 'Tez' },
+  certificates: { az: 'Sertifikatlar', fa: 'سرتیفیکت‌ها', ru: 'Сертификаты', en: 'Certificates', tr: 'Sertifikalar' },
   photos: { az: 'Fotoqalereya', fa: 'عکس‌ها', ru: 'Фотографии', en: 'Photos', tr: 'Fotoğraflar' },
+  contact: { az: 'Əlaqə', fa: 'تماس با من', ru: 'Связаться со мной', en: 'Contact Me', tr: 'Bana Ulaşın' },
 };
 
 const soon: Record<Locale, string> = {
@@ -28,6 +41,12 @@ const soon: Record<Locale, string> = {
 };
 
 const title = titles[section][lang];
+
+const emails = [
+  'gulnarjafarzade2002@gmail.com',
+  'g.aqiq@litmuseum.science.az',
+  'gulnar.eqiq@baau.edu.az',
+];
 ---
 
 <Base lang={lang} current={section} title={title}>
@@ -39,6 +58,50 @@ const title = titles[section][lang];
 
   <section class="intro">
     <h1>{title}</h1>
-    <p>{soon[lang]}</p>
   </section>
+
+  {section === 'about' && (
+    <>
+      <section class="welcome-bio" id="biography">
+        <h2>{a.bioTitle}</h2>
+        <p>{a.bioText}</p>
+      </section>
+
+      <section class="welcome-bio" id="experience">
+        <h2>{a.experienceTitle}</h2>
+        <dl>
+          {a.experience.map((row) => (
+            <Fragment>
+              <dt>{row.label}</dt>
+              <dd set:html={row.value} />
+            </Fragment>
+          ))}
+        </dl>
+      </section>
+
+      <section class="welcome-bio" id="education">
+        <h2>{a.educationTitle}</h2>
+        <dl>
+          {a.education.map((row) => (
+            <Fragment>
+              <dt>{row.label}</dt>
+              <dd set:html={row.value} />
+            </Fragment>
+          ))}
+        </dl>
+      </section>
+    </>
+  )}
+
+  {section === 'contact' && (
+    <section class="welcome-contact">
+      <div class="contact-list">
+        {emails.map((email) => (
+          <a href={`mailto:${email}`}>{email}</a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {section !== 'about' && section !== 'contact' && <p class="empty">{soon[lang]}</p>}
 </Base>
