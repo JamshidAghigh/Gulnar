@@ -416,5 +416,13 @@ a{color:var(--accent)}
   border-radius:3px;
   overflow:hidden;
   background:#fff;
+  max-width:100%;
 }
-.welcome-poets img{display:block;width:100%;height:auto}
+.welcome-poets img{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  object-fit:contain;
+}
+
