@@ -136,7 +136,7 @@ export const ui: Record<Locale, Strings> = {
     emptyRecitations: 'No recitations yet.',
     allYears: 'All',
     langName: 'English',
-    museumName: 'Nizami Ganjavi National Museum of Azerbaijani Literature',
+    museumName: 'The National museum of Azerbaijan literature, named after Nizami Ganjavi',
     personName: 'Gulnar Aqiq Jafarzade',
     personRole: 'Head of the Department of Digitalization, Manuscript Research and Publication Resources',
     footer: '© Gulnar Aqiq Jafarzade — Orientalist',
