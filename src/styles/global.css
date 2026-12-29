@@ -374,3 +374,26 @@ a{color:var(--accent)}
   padding:.35rem 1rem;color:var(--accent);background:#fff;
 }
 .contact-list a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.dash{padding:.75rem .6rem;gap:.1rem}
+.dash a{
+  display:block;text-align:start;
+  font-family:var(--serif);font-size:.95rem;font-weight:600;
+  color:var(--ink);text-decoration:none;
+  padding:.32rem .7rem;
+  border:0;border-radius:3px;background:none;
+  border-inline-start:3px solid transparent;
+  transition:background .15s,color .15s;
+}
+.dash a:hover{background:var(--paper2);color:var(--accent)}
+.dash a.active{
+  background:var(--paper2);color:var(--accent);
+  border-inline-start-color:var(--accent);font-weight:700;
+}
+.dash-group{
+  font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin:.85rem 0 .3rem;
+  padding:.65rem .7rem 0;
+  border-top:1px solid var(--line);
+}
+#biography,#experience,#education{scroll-margin-top:calc(var(--header-h) + 3rem)}
