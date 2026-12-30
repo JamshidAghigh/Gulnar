@@ -104,9 +104,9 @@ a{color:var(--accent)}
   box-shadow:0 1px 4px rgba(20,34,74,.07);
 }
 .dash a{
-  display:block;text-align:start;
+  display:block;text-align:right;
   font-family:var(--serif);font-size:.95rem;font-weight:600;text-align:right;
-  color:var(--ink);text-decoration:none;
+  color:#AABAD3;text-decoration:none;
   padding:.32rem .7rem;
   border:0;border-radius:3px;background:none;
   border-inline-start:3px solid transparent;
