@@ -96,7 +96,7 @@ a{color:var(--accent)}
 /* ---------- ستون ۲: داشبورد ---------- */
 .dash{
   position:sticky;
-  display:flex;flex-direction:column;gap:.35rem;
+  display:flex;flex-direction:column;gap:.15rem;
   padding:.75rem .6rem;
   background:#eef2fa;
   border:1px solid var(--line);
