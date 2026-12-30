@@ -365,5 +365,5 @@ a{color:var(--accent)}
 .dash a.active{
   background:#2a56c6;color:#fff;
   border-inline-start-color:#0d2159;
-  font-weight:700;text-align:left;
+  font-weight:700;text-align:right;
 }
