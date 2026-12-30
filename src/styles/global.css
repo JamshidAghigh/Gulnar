@@ -353,3 +353,17 @@ a{color:var(--accent)}
   .topbar-inner,.footer-inner{padding-inline:1rem}
   .site-footer{font-size:.72rem}
 }
+
+.dash-group{
+  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;color:#2b3a5c;
+  background:#e4e8f3;
+  margin:.8rem 0 .25rem;
+  padding:.32rem .7rem;
+  border-top:0;border-radius:3px;
+}
+.dash a.active{
+  background:#2a56c6;color:#fff;
+  border-inline-start-color:#0d2159;
+  font-weight:700;
+}
