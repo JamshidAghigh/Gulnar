@@ -113,17 +113,20 @@ a{color:var(--accent)}
   transition:background .15s,color .15s;
 }
 .dash a:hover{background:var(--paper2);color::#AABAD3}
-.dash a.active{
-  background:var(--paper2);color:#AABAD3;
-  border-inline-start-color:var(--accent);font-weight:700;
-}
-.dash-group{
-  font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--muted);margin:.85rem 0 .3rem;
-  padding:.65rem .7rem 0;
-  border-top:1px solid var(--line);
-}
 
+.dash-group{
+  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;color:#2b3a5c;
+  background:#C9CED8;
+  margin:.8rem 0 .25rem;
+  padding:.32rem .7rem;
+  border-top:0;border-radius:3px;
+}
+.dash a.active{
+  background:#2a56c6;color:#fff;
+  border-inline-start-color:#0d2159;
+  font-weight:700;
+}
 /* ---------- ستون ۴: شعر و گلدان ---------- */
 .ornament{
   position:sticky;
@@ -354,16 +357,4 @@ a{color:var(--accent)}
   .site-footer{font-size:.72rem}
 }
 
-.dash-group{
-  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-  font-weight:700;color:#2b3a5c;
-  background:#C9CED8;
-  margin:.8rem 0 .25rem;
-  padding:.32rem .7rem;
-  border-top:0;border-radius:3px;
-}
-.dash a.active{
-  background:#2a56c6;color:#fff;
-  border-inline-start-color:#0d2159;
-  font-weight:700;
-}
+
