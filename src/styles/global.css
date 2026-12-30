@@ -83,7 +83,7 @@ a{color:var(--accent)}
 }
 .side-caption{
   display:block;
-  font-family:var(--serif);font-size:1.3rem;font-weight:700;
+  font-family:var(--serif);font-size:1rem;font-weight:700;
   letter-spacing:.03em;color:var(--accent);line-height:1.4;
   margin:0 0 .6rem;padding:0;background:none;border:0;text-align:start;
 }
