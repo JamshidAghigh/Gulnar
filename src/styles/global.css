@@ -108,7 +108,7 @@ a{color:var(--accent)}
   font-family:var(--serif);font-size:.95rem;font-weight:600;
   color:var(--line);text-decoration:none;
   padding:.32rem .7rem;
-  border:0;border-radius:3px;background:none;
+  border:0;border-radius:3px;background:#AABAD3;
   border-inline-start:3px solid transparent;
   transition:background .15s,color .15s;
 }
