@@ -90,7 +90,7 @@ a{color:var(--accent)}
 .side-name{
   margin:1rem 0 0;
   font-family:var(--serif);font-size:1rem;font-weight:700;
-  color:var(--accent);letter-spacing:.03em;line-height:1.4;
+  color:var(--accent);letter-spacing:.03em;line-height:1.4;text-align:center;
 }
 
 /* ---------- ستون ۲: داشبورد ---------- */
