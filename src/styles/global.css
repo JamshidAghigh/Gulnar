@@ -105,14 +105,14 @@ a{color:var(--accent)}
 }
 .dash a{
   display:block;text-align:right;
-  font-family:var(--serif);font-size:.95rem;font-weight:600;text-align:right;
+  font-family:var(--serif);font-size:.95rem;font-weight:600;
   color:var(--line);text-decoration:none;
   padding:.32rem .7rem;
   border:0;border-radius:3px;background:none;
   border-inline-start:3px solid transparent;
   transition:background .15s,color .15s;
 }
-.dash a:hover{background:var(--paper2);color:var(--accent)}
+.dash a:hover{background:var(--paper2);color::#AABAD3}
 .dash a.active{
   background:var(--paper2);color:#AABAD3;
   border-inline-start-color:var(--accent);font-weight:700;
