@@ -128,7 +128,7 @@ a{color:var(--accent)}
   box-shadow:0 2px 5px rgba(20,34,74,.14);
 }
 .dash a.active{
-  background:#AABAD3;
+  background:#405B83;
   color:#fff;
   border-color:#0d2159;
   box-shadow:0 2px 6px rgba(13,33,89,.35);
