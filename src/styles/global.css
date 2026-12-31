@@ -368,7 +368,7 @@ a{color:var(--accent)}
 
 body{
   background-color:var(--bg);
-  background-image:linear-gradient(rgba(217,216,244,.90),rgba(217,216,244,.90)),url('/poets.jpg');
+  background-image:linear-gradient(rgba(217,216,244,.90),rgba(217,216,244,.80)),url('/poets.jpg');
   background-size:cover;
   background-position:center;
   background-attachment:fixed;
